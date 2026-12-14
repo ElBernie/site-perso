@@ -1,28 +1,81 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Contact from '../Contact.astro';
 import { t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-// Contenu provisoire du CV : à remplacer à l'étape 2.
-const cv = {
+interface Entry { when: string; what: string; where: string; url?: string; note?: string }
+
+const cv: Record<Lang, { experience: Entry[]; education: Entry[]; skills: { group: string; items: string[] }[] }> = {
   fr: {
     experience: [
-      { when: '2024 – aujourd’hui', what: 'Intitulé du poste', where: 'Entreprise', note: 'Une ligne sur vos missions principales.' },
-      { when: '2020 – 2024', what: 'Intitulé du poste', where: 'Entreprise', note: 'Une ligne sur vos missions principales.' },
+      {
+        when: 'Depuis septembre 2026', what: 'Développeur web', where: 'Maison Cadiou', url: 'https://klosup.fr',
+        note: 'Développement et évolution du site e-commerce klosup.fr, au sein d’un groupe breton spécialisé dans l’aménagement extérieur.',
+      },
+      {
+        when: '2020 – 2025', what: 'Développeur fullstack', where: 'Freelance',
+        note: 'Conception d’applications web et mobiles de bout en bout : front-end React / Next.js, API REST et GraphQL en Node.js, bases de données, déploiement, noms de domaine, SEO et GEO (référencement par les IA).',
+      },
+      {
+        when: '2017 – 2019', what: 'Collaborateur parlementaire', where: 'Assemblée nationale',
+        note: 'Préparation des interventions du député, relations avec la presse régionale, animation des réseaux sociaux, création et maintenance de son site web.',
+      },
+      {
+        when: '2015 – 2016', what: 'Employé polyvalent saisonnier', where: 'Brittany Ferries',
+        note: 'Entretien des cabines et des parties communes, plonge, contact avec les passagers en saison haute.',
+      },
     ],
-    education: [{ when: '2015 – 2020', what: 'Diplôme', where: 'École ou université', note: '' }],
-    skills: ['Compétence 1', 'Compétence 2', 'Compétence 3', 'Langues : français, anglais'],
+    education: [
+      { when: '2022 – 2023', what: 'Titre professionnel Développeur web et web mobile', where: 'O’Clock' },
+      { when: 'En continu', what: 'Autoformation : Node.js, NestJS, Rust', where: 'Udemy, documentation et veille' },
+      { when: '2014', what: 'Baccalauréat économique et social', where: 'Lycée Jean-Marie Le Bris, Douarnenez' },
+    ],
+    skills: [
+      { group: 'Langages', items: ['TypeScript', 'JavaScript', 'Rust', 'Python (notions)'] },
+      { group: 'Front-end', items: ['React', 'Next.js', 'TanStack', 'React Native'] },
+      { group: 'Back-end', items: ['Node.js', 'NestJS', 'Express', 'Axum', 'REST', 'GraphQL', 'gRPC'] },
+      { group: 'Données et infra', items: ['PostgreSQL', 'MongoDB', 'InfluxDB', 'Redis', 'Kafka', 'RabbitMQ', 'Docker'] },
+      { group: 'Web', items: ['SEO', 'GEO', 'Déploiement', 'Noms de domaine'] },
+      { group: 'Langues', items: ['Français', 'Anglais technique'] },
+    ],
   },
   en: {
     experience: [
-      { when: '2024 – present', what: 'Job title', where: 'Company', note: 'One line about your main responsibilities.' },
-      { when: '2020 – 2024', what: 'Job title', where: 'Company', note: 'One line about your main responsibilities.' },
+      {
+        when: 'Since September 2026', what: 'Web developer', where: 'Maison Cadiou', url: 'https://klosup.fr',
+        note: 'Building and improving the klosup.fr e-commerce site for a Breton group specialising in outdoor fittings.',
+      },
+      {
+        when: '2020 – 2025', what: 'Full-stack developer', where: 'Freelance',
+        note: 'End-to-end web and mobile applications: React / Next.js front ends, REST and GraphQL APIs in Node.js, databases, deployment, domain names, SEO and GEO (optimisation for AI search engines).',
+      },
+      {
+        when: '2017 – 2019', what: 'Parliamentary assistant', where: 'French National Assembly',
+        note: 'Prepared speeches and events, handled regional press relations and social media, built and maintained the MP’s website.',
+      },
+      {
+        when: '2015 – 2016', what: 'Seasonal crew member', where: 'Brittany Ferries',
+        note: 'Cabin and common-area housekeeping, dishwashing, and passenger contact during peak season.',
+      },
     ],
-    education: [{ when: '2015 – 2020', what: 'Degree', where: 'School or university', note: '' }],
-    skills: ['Skill 1', 'Skill 2', 'Skill 3', 'Languages: French, English'],
+    education: [
+      { when: '2022 – 2023', what: 'French state certification “Web and mobile web developer”', where: 'O’Clock' },
+      { when: 'Ongoing', what: 'Self-study: Node.js, NestJS, Rust', where: 'Udemy, documentation and tech watch' },
+      { when: '2014', what: 'Baccalauréat (economics and social sciences)', where: 'Lycée Jean-Marie Le Bris, Douarnenez' },
+    ],
+    skills: [
+      { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Rust', 'Python (basics)'] },
+      { group: 'Front end', items: ['React', 'Next.js', 'TanStack', 'React Native'] },
+      { group: 'Back end', items: ['Node.js', 'NestJS', 'Express', 'Axum', 'REST', 'GraphQL', 'gRPC'] },
+      { group: 'Data and infrastructure', items: ['PostgreSQL', 'MongoDB', 'InfluxDB', 'Redis', 'Kafka', 'RabbitMQ', 'Docker'] },
+      { group: 'Web', items: ['SEO', 'GEO', 'Deployment', 'Domain names'] },
+      { group: 'Spoken languages', items: ['French (native)', 'English (technical)'] },
+    ],
   },
-}[lang];
+};
+const data = cv[lang];
 ---
 <Base lang={lang} title={t(lang, 'about.title')}>
   <h1>{t(lang, 'about.title')}</h1>
@@ -30,9 +83,9 @@ const cv = {
 
   <h2>{t(lang, 'about.experience')}</h2>
   <ul class="list">
-    {cv.experience.map((e) => (
+    {data.experience.map((e) => (
       <li>
-        <h3>{e.what} · {e.where}</h3>
+        <h3>{e.what} · {e.url ? <a href={e.url}>{e.where}</a> : e.where}</h3>
         <p class="muted">{e.when}</p>
         {e.note && <p>{e.note}</p>}
       </li>
@@ -41,14 +94,31 @@ const cv = {
 
   <h2>{t(lang, 'about.education')}</h2>
   <ul class="list">
-    {cv.education.map((e) => (
+    {data.education.map((e) => (
       <li>
-        <h3>{e.what} · {e.where}</h3>
-        <p class="muted">{e.when}</p>
+        <h3>{e.what}</h3>
+        <p class="muted">{e.where} · {e.when}</p>
       </li>
     ))}
   </ul>
 
   <h2>{t(lang, 'about.skills')}</h2>
-  <ul class="tags">{cv.skills.map((s) => <li>{s}</li>)}</ul>
+  <dl class="skills">
+    {data.skills.map((s) => (
+      <div>
+        <dt>{s.group}</dt>
+        <dd><ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul></dd>
+      </div>
+    ))}
+  </dl>
+
+  <Contact lang={lang} />
 </Base>
+
+<style>
+  .skills { margin: 0; }
+  .skills div { display: grid; grid-template-columns: 10rem 1fr; gap: 0.5rem; padding: 0.4rem 0; }
+  .skills dt { color: var(--muted); padding-top: 0.5rem; }
+  .skills dd { margin: 0; }
+  @media (max-width: 36rem) { .skills div { grid-template-columns: 1fr; gap: 0; } }
+</style>

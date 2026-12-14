@@ -1,0 +1,21 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { contact } from '../data/contact';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section id="contact">
+  <h2>{t(lang, 'contact.title')}</h2>
+  <p>{t(lang, 'contact.text')}</p>
+  <ul class="contact">
+    {contact.map((c) => (
+      <li><span class="muted">{c.label}</span> <a href={c.href}>{c.text}</a></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .contact { list-style: none; padding: 0; }
+  .contact li { margin-bottom: 0.35rem; }
+  .contact span { display: inline-block; min-width: 5.5rem; }
+</style>

@@ -11,10 +11,20 @@ const { lang } = Astro.props;
   <ul class="list">
     {projects.map((p) => (
       <li>
-        <h3>{p.url ? <a href={p.url}>{p.title[lang]}</a> : p.title[lang]}</h3>
+        <h3>
+          {p.url ? <a href={p.url}>{p.title[lang]}</a> : p.title[lang]}
+          {p.status && <span class="status">{p.status[lang]}</span>}
+        </h3>
         <p>{p.description[lang]}</p>
         <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
       </li>
     ))}
   </ul>
 </Base>
+
+<style>
+  .status {
+    font-size: 0.75rem; font-weight: 500; color: var(--accent); border: 1px solid var(--accent);
+    border-radius: 999px; padding: 0.05rem 0.55rem; margin-left: 0.5rem; vertical-align: middle;
+  }
+</style>
