@@ -8,7 +8,7 @@ import { projects } from '../../data/projects';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<Base lang={lang} title={t(lang, 'projects.title')}>
+<Base lang={lang} title={t(lang, 'projects.title')} description={t(lang, 'meta.projects')}>
   <div class="wrap">
     <PageHead eyebrow={t(lang, 'projects.eyebrow')} title={t(lang, 'projects.title')} lead={t(lang, 'projects.intro')} />
     <div class="grid grid-2">

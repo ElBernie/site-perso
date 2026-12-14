@@ -1,14 +1,32 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { ids } from '../../seo';
 import Contact from '../Contact.astro';
 import { formatDate, localizedPath, t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang; post: any }
 const { lang, post } = Astro.props;
 const { Content } = await render(post);
+const url = new URL(Astro.url.pathname, Astro.site).toString();
 const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/bernard.jpg`;
 ---
-<Base lang={lang} title={post.data.title} description={post.data.description}>
+<Base lang={lang} title={post.data.title} description={post.data.description} type="article" published={post.data.date} jsonLd={[
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: post.data.title,
+    description: post.data.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: post.data.date.toISOString(),
+    inLanguage: lang,
+    wordCount: (post.body ?? '').split(/\s+/).filter(Boolean).length,
+    image: new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og-${lang}.png`, Astro.site).toString(),
+    author: { '@id': ids(Astro.site).person },
+    publisher: { '@id': ids(Astro.site).person },
+    isPartOf: { '@id': ids(Astro.site).website },
+  },
+]}>
   <article class="wrap prose-wrap">
     <header class="post-head">
       <a class="back" href={localizedPath(lang, '/blog')}>← {t(lang, 'blog.back')}</a>
