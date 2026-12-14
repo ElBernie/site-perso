@@ -35,12 +35,4 @@ export const projects: Project[] = [
     },
     tags: ['Rust', 'Chrome DevTools Protocol'],
   },
-  {
-    title: { fr: 'Site d’un député', en: 'A member of parliament’s website' },
-    description: {
-      fr: 'Pendant mes années de collaborateur parlementaire, j’ai créé puis fait vivre le site web du député pour présenter son action sur le territoire. C’est là que j’ai pris goût au développement web.',
-      en: 'During my years as a parliamentary assistant, I built and ran the MP’s website to showcase their work in the constituency. That is where I first got hooked on web development.',
-    },
-    tags: ['Web', 'SEO'],
-  },
 ];
