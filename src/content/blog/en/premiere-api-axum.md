@@ -113,5 +113,3 @@ Because Axum is built on `tower`, the middleware from `tower-http` plugs in with
 ## Going further
 
 The Axum repository has a very complete [examples](https://github.com/tokio-rs/axum/tree/main/examples) folder: authentication, WebSockets, testing, database integration. It is the best documentation after [docs.rs](https://docs.rs/axum).
-
-<!-- TO COMPLETE: what you are building with Axum and why you chose it. -->

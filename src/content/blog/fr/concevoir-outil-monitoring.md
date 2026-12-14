@@ -6,8 +6,6 @@ date: 2026-12-14
 
 Un outil de monitoring semble trivial : on interroge une URL à intervalle régulier, et on prévient quelqu'un quand elle ne répond plus. En réalité, chaque étape cache des choix qui déterminent si l'outil sera utile ou s'il finira ignoré. Voici ceux que j'ai rencontrés en travaillant sur un projet personnel de ce type.
 
-<!-- À COMPLÉTER : quelques mots sur PulseKit, son état actuel et ce qui vous a amené à le concevoir. -->
-
 ## Que vérifie-t-on vraiment ?
 
 Un code HTTP 200 ne signifie pas que le service fonctionne. Une page d'erreur peut très bien renvoyer 200. Un check utile vérifie plusieurs choses :

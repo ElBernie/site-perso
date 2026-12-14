@@ -6,8 +6,6 @@ date: 2026-12-14
 
 Les agents de code ne se contentent plus de compléter une ligne : ils lisent un dépôt, modifient plusieurs fichiers, lancent les tests et proposent une pull request. J'utilise Claude Code, notamment pour construire ce site. Voici la méthode à laquelle je suis arrivé, et les limites que je m'impose.
 
-<!-- À COMPLÉTER : depuis quand vous l'utilisez, et sur quels types de projets. -->
-
 ## Donner du contexte, une fois pour toutes
 
 Un agent ne connaît de votre projet que ce qu'il peut lire. Claude Code charge automatiquement un fichier `CLAUDE.md` à la racine du dépôt : c'est l'endroit pour décrire la stack, les commandes utiles (build, tests, lint), les conventions et les pièges connus.

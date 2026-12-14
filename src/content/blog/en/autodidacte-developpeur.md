@@ -6,8 +6,6 @@ date: 2026-12-14
 
 I learned web development on my own, before earning the French professional certification "Web and mobile web developer" in 2023. There is nothing exceptional about that path: many developers came to the job by roundabout routes. Here is what I would advise someone starting out today.
 
-<!-- TO COMPLETE: what led you to development, and your first projects. -->
-
 ## Pick one direction, not ten
 
 The ecosystem is huge, and the temptation to try everything is strong. It is better to choose a direction and stick to it for a few months. For the web, a solid foundation is still:

@@ -56,5 +56,3 @@ C'est le point faible du GEO : les outils de mesure sont encore rares. Quelques 
 ## En résumé
 
 Le GEO n'est pas une rupture : un site techniquement propre, structuré et écrit clairement est déjà bien placé. Les données structurées et `llms.txt` ajoutent une couche d'explicite, peu coûteuse, pour des lecteurs qui sont désormais aussi des machines.
-
-<!-- À COMPLÉTER : votre expérience du SEO/GEO sur des projets clients, si vous souhaitez l'évoquer. -->

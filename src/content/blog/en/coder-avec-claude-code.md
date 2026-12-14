@@ -6,8 +6,6 @@ date: 2026-12-14
 
 Coding agents no longer just complete a line: they read a repository, edit several files, run the tests and open a pull request. I use Claude Code, among other things to build this site. Here is the approach I have settled on, and the limits I set myself.
 
-<!-- TO COMPLETE: how long you have been using it, and on which kinds of projects. -->
-
 ## Give context, once and for all
 
 An agent only knows what it can read about your project. Claude Code automatically loads a `CLAUDE.md` file at the root of the repository: that is the place to describe the stack, the useful commands (build, tests, lint), the conventions and the known pitfalls.

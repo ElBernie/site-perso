@@ -56,5 +56,3 @@ This is GEO's weak point: measurement tools are still scarce. A few signals rema
 ## In short
 
 GEO is not a revolution: a technically clean, well-structured, clearly written site is already well placed. Structured data and `llms.txt` add a cheap layer of explicitness, for readers who are now machines too.
-
-<!-- TO COMPLETE: your experience with SEO/GEO on client projects, if you want to mention it. -->

@@ -6,8 +6,6 @@ date: 2026-12-14
 
 Extracting data from a website looks simple: download the page, read the HTML. But a growing part of the web is rendered client-side in JavaScript, and the initial HTML is almost empty. That is where a headless browser comes in. You still need to know when it is really necessary.
 
-<!-- TO COMPLETE: the context of your scraper project, without sensitive data. -->
-
 ## Start with the simplest option
 
 Before launching a browser, check three things:

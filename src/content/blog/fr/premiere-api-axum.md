@@ -113,5 +113,3 @@ Comme Axum repose sur `tower`, les middlewares de `tower-http` s'ajoutent avec `
 ## Pour aller plus loin
 
 Le dépôt d'Axum contient un dossier [examples](https://github.com/tokio-rs/axum/tree/main/examples) très complet : authentification, WebSockets, tests, intégration avec une base de données. C'est la meilleure documentation après celle de [docs.rs](https://docs.rs/axum).
-
-<!-- À COMPLÉTER : ce que vous construisez avec Axum et ce qui vous a fait le choisir. -->

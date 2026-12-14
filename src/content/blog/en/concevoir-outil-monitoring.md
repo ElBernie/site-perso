@@ -6,8 +6,6 @@ date: 2026-12-14
 
 A monitoring tool looks trivial: query a URL at regular intervals, and warn someone when it stops responding. In reality, every step hides choices that decide whether the tool will be useful or end up ignored. Here are the ones I ran into while working on a personal project of this kind.
 
-<!-- TO COMPLETE: a few words about PulseKit, its current state and what led you to design it. -->
-
 ## What are you really checking?
 
 An HTTP 200 does not mean the service works. An error page can very well return 200. A useful check verifies several things:

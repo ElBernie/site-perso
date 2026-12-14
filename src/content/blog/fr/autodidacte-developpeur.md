@@ -6,8 +6,6 @@ date: 2026-12-14
 
 J'ai appris le développement web en autodidacte, avant de valider le titre professionnel « Développeur web et web mobile » en 2023. Ce parcours n'a rien d'exceptionnel : beaucoup de développeurs sont arrivés au métier par des chemins détournés. Voici ce que je conseillerais à quelqu'un qui se lance aujourd'hui.
 
-<!-- À COMPLÉTER : ce qui vous a amené au développement, et vos premiers projets. -->
-
 ## Choisir un cap, pas dix
 
 L'écosystème est immense, et la tentation est grande de tout essayer. Mieux vaut choisir une direction et s'y tenir quelques mois. Pour le web, un socle solide reste :

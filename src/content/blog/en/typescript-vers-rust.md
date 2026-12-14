@@ -6,8 +6,6 @@ date: 2026-12-14
 
 TypeScript and Rust share a promise: catch errors before runtime thanks to types. Yet moving from one to the other is often confusing. The two languages do not protect you from the same problems, and Rust asks you to think about things JavaScript handles for you.
 
-<!-- TO COMPLETE: why you moved to Rust, and on which project. -->
-
 ## 1. Memory is no longer invisible
 
 In TypeScript, an object lives as long as something references it, and the garbage collector does the rest. In Rust, every value has **a single owner**. When the owner goes out of scope, the value is freed.

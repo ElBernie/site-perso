@@ -6,8 +6,6 @@ date: 2026-12-14
 
 Extraire des données d'un site web semble simple : on télécharge la page, on lit le HTML. Mais une partie croissante du web est rendue côté client en JavaScript, et le HTML initial est presque vide. C'est là qu'intervient le navigateur headless. Encore faut-il savoir quand il est réellement nécessaire.
 
-<!-- À COMPLÉTER : le contexte de votre projet de scraper, sans données sensibles. -->
-
 ## Commencer par le plus simple
 
 Avant de lancer un navigateur, vérifiez trois choses :
