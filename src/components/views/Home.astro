@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/bernard.jpg`;
 const stack = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Rust', 'PostgreSQL', 'Claude Code'];
 ---
-<Base lang={lang}>
+<Base lang={lang} description={t(lang, 'meta.home')}>
   <section class="hero wrap">
     <div class="hero-text">
       <a class="badge badge-link" href={localizedPath(lang, '/pro-bono')} title={t(lang, 'probono.home')}><span class="dot" aria-hidden="true"></span>{t(lang, 'home.badge')} <span aria-hidden="true">→</span></a>

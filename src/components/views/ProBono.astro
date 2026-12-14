@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const email = contact.find((c) => c.label === 'Email')!;
 const mailto = `${email.href}?subject=${encodeURIComponent(t(lang, 'probono.mail.subject'))}`;
 ---
-<Base lang={lang} title={t(lang, 'probono.title')} description={t(lang, 'probono.intro')}>
+<Base lang={lang} title={t(lang, 'probono.title')} description={t(lang, 'meta.probono')}>
   <div class="wrap">
     <PageHead eyebrow={t(lang, 'probono.eyebrow')} title={t(lang, 'probono.title')} lead={t(lang, 'probono.intro')}>
       <div class="buttons head-cta">

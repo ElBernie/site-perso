@@ -6,7 +6,7 @@ import { t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<Base lang={lang} title={t(lang, 'blog.title')}>
+<Base lang={lang} title={t(lang, 'blog.title')} description={t(lang, 'meta.blog')}>
   <div class="wrap">
     <PageHead eyebrow={t(lang, 'blog.eyebrow')} title={t(lang, 'blog.title')} lead={t(lang, 'blog.intro')} />
     <div class="list"><PostList lang={lang} /></div>

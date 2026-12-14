@@ -8,7 +8,7 @@ import { aiExample, aiPrinciples, aiTools, aiUses } from '../../data/ai';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<Base lang={lang} title={t(lang, 'ai.title')} description={t(lang, 'ai.intro')}>
+<Base lang={lang} title={t(lang, 'ai.title')} description={t(lang, 'meta.ai')}>
   <div class="wrap">
     <PageHead eyebrow={t(lang, 'ai.eyebrow')} title={t(lang, 'ai.title')} lead={t(lang, 'ai.intro')}>
       <ul class="tags tools" aria-label={t(lang, 'ai.tools')}>{aiTools[lang].map((x) => <li>{x}</li>)}</ul>
