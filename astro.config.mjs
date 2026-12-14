@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://bernardarroues.dev',
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-GB' } },
+      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-GB', br: 'br-FR' } },
       filter: (page) => !page.includes('/404'),
     }),
   ],
@@ -16,7 +16,7 @@ export default defineConfig({
   },
   i18n: {
     defaultLocale: 'fr',
-    locales: ['fr', 'en'],
+    locales: ['fr', 'en', 'br'],
     routing: { prefixDefaultLocale: false },
   },
 });
