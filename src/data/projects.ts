@@ -35,4 +35,13 @@ export const projects: Project[] = [
     },
     tags: ['Rust', 'Chrome DevTools Protocol'],
   },
+  {
+    title: { fr: 'Ce site', en: 'This website' },
+    description: {
+      fr: 'Mon site personnel, bilingue français et anglais, construit avec Astro et déployé automatiquement. Un soin particulier est apporté au référencement classique comme à celui des moteurs d’IA (SEO et GEO) : données structurées, sitemap, flux RSS et fichier llms.txt. Il a été conçu et fait évoluer avec Claude Code, chaque changement passant par une pull request que je relis.',
+      en: 'My personal website, bilingual in French and English, built with Astro and deployed automatically. It pays close attention to both classic search and AI search engines (SEO and GEO): structured data, sitemap, RSS feed and an llms.txt file. It was built and iterated on with Claude Code, every change going through a pull request that I review.',
+    },
+    tags: ['Astro', 'TypeScript', 'SEO', 'GEO', 'Claude Code'],
+    url: 'https://bernardarroues.dev',
+  },
 ];
