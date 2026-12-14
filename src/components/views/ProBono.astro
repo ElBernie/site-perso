@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import Icon from '../Icon.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { contact } from '../../data/contact';
+import { proBonoLimits, proBonoSteps, proBonoWhat, proBonoWho } from '../../data/probono';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const email = contact.find((c) => c.label === 'Email')!;
+const mailto = `${email.href}?subject=${encodeURIComponent(t(lang, 'probono.mail.subject'))}`;
+---
+<Base lang={lang} title={t(lang, 'probono.title')} description={t(lang, 'probono.intro')}>
+  <div class="wrap">
+    <PageHead eyebrow={t(lang, 'probono.eyebrow')} title={t(lang, 'probono.title')} lead={t(lang, 'probono.intro')}>
+      <div class="buttons head-cta">
+        <a class="button primary" href={mailto}>{t(lang, 'probono.cta.button')} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </PageHead>
+
+    <section class="block">
+      <h2>{t(lang, 'probono.who')}</h2>
+      <ul class="who">
+        {proBonoWho.map((w) => <li><span class="check"><Icon name="check" /></span><span>{w[lang]}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>{t(lang, 'probono.what')}</h2>
+      <div class="grid grid-2">
+        {proBonoWhat.map((w) => (
+          <article class="card"><h3>{w.title[lang]}</h3><p>{w.text[lang]}</p></article>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>{t(lang, 'probono.how')}</h2>
+      <ol class="steps">
+        {proBonoSteps.map((s, i) => (
+          <li>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title[lang]}</h3>
+            <p>{s.text[lang]}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>{t(lang, 'probono.limits')}</h2>
+      <ul class="limits">{proBonoLimits.map((l) => <li>{l[lang]}</li>)}</ul>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>{t(lang, 'probono.cta.title')}</h2>
+          <p>{t(lang, 'probono.cta.text')}</p>
+        </div>
+        <a class="button invert" href={mailto}><Icon name="mail" /> {t(lang, 'probono.cta.button')}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head-cta { margin-top: 1.75rem; }
+  .block { padding: 2.25rem 0; }
+  .who { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; max-width: 46rem; }
+  .who li { display: flex; gap: 0.9rem; align-items: start; color: var(--fg-soft); }
+  .check { flex-shrink: 0; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+  .who li > span:last-child { padding-top: 0.2rem; }
+  .card p { color: var(--fg-soft); font-size: 0.98rem; margin: 0; }
+  .card h3 { margin-bottom: 0.5rem; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; }
+  .steps li { border-top: 2px solid var(--fg); padding-top: 1rem; }
+  .steps .n { display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 0.6rem; }
+  .steps p { color: var(--fg-soft); font-size: 0.95rem; margin: 0; }
+  .limits { color: var(--fg-soft); max-width: 46rem; padding-left: 1.2rem; }
+  .limits li { margin-bottom: 0.5rem; }
+  .limits li::marker { color: var(--accent); }
+  .cta {
+    display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
+    padding: clamp(1.75rem, 4vw, 3rem); border-radius: calc(var(--radius) + 6px); background: var(--fg); color: var(--bg);
+  }
+  .cta h2 { color: var(--bg); margin-bottom: 0.5rem; }
+  .cta p { margin: 0; max-width: 34rem; color: color-mix(in srgb, var(--bg) 78%, var(--fg)); }
+  .button.invert { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+  .button.invert:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+</style>

@@ -16,7 +16,7 @@ const stack = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Rust', 'PostgreSQL'
 <Base lang={lang}>
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="badge"><span class="dot" aria-hidden="true"></span>{t(lang, 'home.badge')}</p>
+      <a class="badge badge-link" href={localizedPath(lang, '/pro-bono')} title={t(lang, 'probono.home')}><span class="dot" aria-hidden="true"></span>{t(lang, 'home.badge')} <span aria-hidden="true">→</span></a>
       <p class="eyebrow">{t(lang, 'home.eyebrow')}</p>
       <h1>{t(lang, 'home.title')}</h1>
       <p class="lead">{t(lang, 'home.intro')}</p>
@@ -99,6 +99,8 @@ const stack = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Rust', 'PostgreSQL'
     padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: clamp(3rem, 7vw, 5.5rem);
   }
   .hero .badge { margin: 0 0 1.75rem; }
+  .badge-link { text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+  .badge-link:hover { border-color: var(--border-strong); color: var(--fg); }
   .hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.9rem); line-height: 1.06; margin-bottom: 1.5rem; }
   .hero .lead { margin-bottom: 2rem; }
   .stack { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; list-style: none; padding: 0; margin: 2.25rem 0 0; }
