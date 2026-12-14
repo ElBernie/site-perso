@@ -11,6 +11,8 @@ npm run dev      # http://localhost:4321/
 npm run build    # génère dist/
 ```
 
+`dev` et `build` compilent d'abord le module Rust de `wasm/` en WebAssembly (`public/wasm/carte.wasm`, non versionné). Il faut donc [Rust](https://rustup.rs) ; sans lui, le site se construit quand même en local mais la démo de carte de visite ne fonctionne pas. Tests du module : `cargo test --manifest-path wasm/Cargo.toml`.
+
 ## Où modifier quoi
 
 | Contenu | Fichier |
@@ -22,6 +24,7 @@ npm run build    # génère dist/
 | Photo | `public/bernard.jpg` |
 | Articles de blog | `src/content/blog/fr/*.md` et `src/content/blog/en/*.md` |
 | Styles | `src/styles/global.css` |
+| Démo carte de visite (Rust → WebAssembly) | `wasm/src/` et `src/components/WasmCard.astro` |
 
 Pour un article traduit, utiliser le **même nom de fichier** dans `fr/` et `en/` : le bouton de langue bascule alors entre les deux versions.
 
