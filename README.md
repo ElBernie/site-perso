@@ -18,6 +18,8 @@ npm run build    # génère dist/
 | Textes de l'interface (FR/EN) | `src/i18n/ui.ts` |
 | CV (expérience, formation, compétences) | `src/components/views/About.astro` |
 | Projets | `src/data/projects.ts` |
+| Liens de contact | `src/data/contact.ts` |
+| Photo | `public/bernard.jpg` |
 | Articles de blog | `src/content/blog/fr/*.md` et `src/content/blog/en/*.md` |
 | Styles | `src/styles/global.css` |
 

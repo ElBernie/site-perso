@@ -1,21 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostList from '../PostList.astro';
+import Contact from '../Contact.astro';
 import { localizedPath, t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/bernard.jpg`;
 ---
 <Base lang={lang}>
-  <section>
-    <h1>{t(lang, 'home.title')}</h1>
-    <p class="lead">{t(lang, 'home.intro')}</p>
-    <div class="buttons">
-      <a class="button primary" href={localizedPath(lang, '/projects')}>{t(lang, 'home.cta.projects')}</a>
-      <a class="button" href={localizedPath(lang, '/about')}>{t(lang, 'home.cta.about')}</a>
+  <section class="hero">
+    <img class="portrait" src={photo} alt="Bernard Arroues" width="160" height="160" />
+    <div>
+      <h1>{t(lang, 'home.title')}</h1>
+      <p class="lead">{t(lang, 'home.intro')}</p>
     </div>
   </section>
+  <div class="buttons">
+    <a class="button primary" href={localizedPath(lang, '/projects')}>{t(lang, 'home.cta.projects')}</a>
+    <a class="button" href={localizedPath(lang, '/about')}>{t(lang, 'home.cta.about')}</a>
+  </div>
   <section>
     <h2>{t(lang, 'home.latest')}</h2>
     <PostList lang={lang} limit={3} />
   </section>
+  <Contact lang={lang} />
 </Base>
+
+<style>
+  .hero { display: flex; gap: 1.75rem; align-items: center; }
+  .portrait { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  @media (max-width: 36rem) {
+    .hero { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .portrait { width: 120px; height: 120px; }
+  }
+</style>
