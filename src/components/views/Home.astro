@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import { localizedPath, t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang}>
+  <section>
+    <h1>{t(lang, 'home.title')}</h1>
+    <p class="lead">{t(lang, 'home.intro')}</p>
+    <div class="buttons">
+      <a class="button primary" href={localizedPath(lang, '/projects')}>{t(lang, 'home.cta.projects')}</a>
+      <a class="button" href={localizedPath(lang, '/about')}>{t(lang, 'home.cta.about')}</a>
+    </div>
+  </section>
+  <section>
+    <h2>{t(lang, 'home.latest')}</h2>
+    <PostList lang={lang} limit={3} />
+  </section>
+</Base>

@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, localizedPath, t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang; post: any }
+const { lang, post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base lang={lang} title={post.data.title} description={post.data.description}>
+  <article>
+    <p><a href={localizedPath(lang, '/blog')}>{t(lang, 'blog.back')}</a></p>
+    <h1>{post.data.title}</h1>
+    <p class="muted"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time></p>
+    <Content />
+  </article>
+</Base>

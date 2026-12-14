@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Contenu provisoire du CV : à remplacer à l'étape 2.
+const cv = {
+  fr: {
+    experience: [
+      { when: '2024 – aujourd’hui', what: 'Intitulé du poste', where: 'Entreprise', note: 'Une ligne sur vos missions principales.' },
+      { when: '2020 – 2024', what: 'Intitulé du poste', where: 'Entreprise', note: 'Une ligne sur vos missions principales.' },
+    ],
+    education: [{ when: '2015 – 2020', what: 'Diplôme', where: 'École ou université', note: '' }],
+    skills: ['Compétence 1', 'Compétence 2', 'Compétence 3', 'Langues : français, anglais'],
+  },
+  en: {
+    experience: [
+      { when: '2024 – present', what: 'Job title', where: 'Company', note: 'One line about your main responsibilities.' },
+      { when: '2020 – 2024', what: 'Job title', where: 'Company', note: 'One line about your main responsibilities.' },
+    ],
+    education: [{ when: '2015 – 2020', what: 'Degree', where: 'School or university', note: '' }],
+    skills: ['Skill 1', 'Skill 2', 'Skill 3', 'Languages: French, English'],
+  },
+}[lang];
+---
+<Base lang={lang} title={t(lang, 'about.title')}>
+  <h1>{t(lang, 'about.title')}</h1>
+  <p class="lead">{t(lang, 'about.intro')}</p>
+
+  <h2>{t(lang, 'about.experience')}</h2>
+  <ul class="list">
+    {cv.experience.map((e) => (
+      <li>
+        <h3>{e.what} · {e.where}</h3>
+        <p class="muted">{e.when}</p>
+        {e.note && <p>{e.note}</p>}
+      </li>
+    ))}
+  </ul>
+
+  <h2>{t(lang, 'about.education')}</h2>
+  <ul class="list">
+    {cv.education.map((e) => (
+      <li>
+        <h3>{e.what} · {e.where}</h3>
+        <p class="muted">{e.when}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>{t(lang, 'about.skills')}</h2>
+  <ul class="tags">{cv.skills.map((s) => <li>{s}</li>)}</ul>
+</Base>

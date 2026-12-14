@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import { languages, localizedPath, stripLang, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+const { lang, title, description } = Astro.props;
+const siteName = t(lang, 'site.name');
+const pageTitle = title ? `${title} · ${siteName}` : siteName;
+const desc = description ?? t(lang, 'site.tagline');
+
+const current = stripLang(Astro.url.pathname);
+const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
+const nav = [
+  { href: '/', key: 'nav.home' },
+  { href: '/about', key: 'nav.about' },
+  { href: '/projects', key: 'nav.projects' },
+  { href: '/blog', key: 'nav.blog' },
+] as const;
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current.replace(/\/$/, '').startsWith(href);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    {(Object.keys(languages) as Lang[]).map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(localizedPath(l, current), Astro.site)} />
+    ))}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a class="brand" href={localizedPath(lang, '/')}>{siteName}</a>
+      <nav aria-label="Navigation">
+        {nav.map((item) => (
+          <a href={localizedPath(lang, item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {t(lang, item.key)}
+          </a>
+        ))}
+        <a class="lang" href={localizedPath(otherLang, current)} hreflang={otherLang} lang={otherLang}>
+          {otherLang.toUpperCase()}
+        </a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap site-footer muted">
+      <span>© {new Date().getFullYear()} {siteName}</span>
+      <span>{t(lang, 'footer.made')}</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.75rem; padding-top: 1.75rem; padding-bottom: 1.75rem;
+  }
+  .brand { font-weight: 600; color: var(--fg); text-decoration: none; }
+  nav { display: flex; gap: 1.1rem; flex-wrap: wrap; align-items: center; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+  nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.4em; }
+  .lang {
+    font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border);
+    border-radius: 4px; padding: 0.1rem 0.45rem;
+  }
+  main { min-height: 60vh; padding-bottom: 3rem; }
+  .site-footer {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    border-top: 1px solid var(--border); padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.9rem;
+  }
+</style>

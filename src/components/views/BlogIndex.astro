@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} title={t(lang, 'blog.title')}>
+  <h1>{t(lang, 'blog.title')}</h1>
+  <p class="lead">{t(lang, 'blog.intro')}</p>
+  <PostList lang={lang} />
+</Base>

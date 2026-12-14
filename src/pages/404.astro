@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { localizedPath } from '../i18n/ui';
+---
+<Base lang="fr" title="404">
+  <h1>Page introuvable</h1>
+  <p class="lead">Page not found.</p>
+  <p><a href={localizedPath('fr', '/')}>Retour à l’accueil</a> · <a href={localizedPath('en', '/')}>Back to home</a></p>
+</Base>

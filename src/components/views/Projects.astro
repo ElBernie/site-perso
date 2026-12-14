@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { projects } from '../../data/projects';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} title={t(lang, 'projects.title')}>
+  <h1>{t(lang, 'projects.title')}</h1>
+  <p class="lead">{t(lang, 'projects.intro')}</p>
+  <ul class="list">
+    {projects.map((p) => (
+      <li>
+        <h3>{p.url ? <a href={p.url}>{p.title[lang]}</a> : p.title[lang]}</h3>
+        <p>{p.description[lang]}</p>
+        <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+      </li>
+    ))}
+  </ul>
+</Base>
