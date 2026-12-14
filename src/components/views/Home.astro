@@ -2,35 +2,137 @@
 import Base from '../../layouts/Base.astro';
 import PostList from '../PostList.astro';
 import Contact from '../Contact.astro';
+import ProjectCard from '../ProjectCard.astro';
+import Icon from '../Icon.astro';
 import { localizedPath, t, type Lang } from '../../i18n/ui';
+import { projects } from '../../data/projects';
+import { services } from '../../data/services';
+import { aiHomeSummary, aiPrinciples } from '../../data/ai';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/bernard.jpg`;
+const stack = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Rust', 'PostgreSQL', 'Claude Code'];
 ---
 <Base lang={lang}>
-  <section class="hero">
-    <img class="portrait" src={photo} alt="Bernard Arroues" width="160" height="160" />
-    <div>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="badge"><span class="dot" aria-hidden="true"></span>{t(lang, 'home.badge')}</p>
+      <p class="eyebrow">{t(lang, 'home.eyebrow')}</p>
       <h1>{t(lang, 'home.title')}</h1>
       <p class="lead">{t(lang, 'home.intro')}</p>
+      <div class="buttons">
+        <a class="button primary" href="#contact">{t(lang, 'home.cta.contact')} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button" href={localizedPath(lang, '/about')}>{t(lang, 'home.cta.about')}</a>
+      </div>
+      <ul class="stack" aria-label="Stack">
+        {stack.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+    <figure class="portrait">
+      <img src={photo} alt="Bernard Arroues" width="420" height="420" />
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>{t(lang, 'home.services')}</h2></div>
+      <div class="grid grid-3">
+        {services.map((s) => (
+          <article class="card service">
+            <span class="icon"><Icon name={s.icon} /></span>
+            <h3>{s.title[lang]}</h3>
+            <p>{s.text[lang]}</p>
+            {s.href && <a class="link-arrow" href={localizedPath(lang, s.href)}>{t(lang, 'home.ai.more')} →</a>}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
-  <div class="buttons">
-    <a class="button primary" href={localizedPath(lang, '/projects')}>{t(lang, 'home.cta.projects')}</a>
-    <a class="button" href={localizedPath(lang, '/about')}>{t(lang, 'home.cta.about')}</a>
-  </div>
-  <section>
-    <h2>{t(lang, 'home.latest')}</h2>
-    <PostList lang={lang} limit={3} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t(lang, 'home.featured')}</h2>
+        <a class="link-arrow" href={localizedPath(lang, '/projects')}>{t(lang, 'home.all.projects')} →</a>
+      </div>
+      <div class="grid grid-2">
+        {projects.slice(0, 2).map((p, i) => <ProjectCard project={p} lang={lang} index={i} />)}
+      </div>
+    </div>
   </section>
+
+  <section class="section">
+    <div class="wrap ai">
+      <div>
+        <p class="eyebrow">{t(lang, 'home.ai.eyebrow')}</p>
+        <h2>{t(lang, 'home.ai.title')}</h2>
+        <p class="lead">{aiHomeSummary[lang]}</p>
+        <a class="button" href={localizedPath(lang, '/ai')}>{t(lang, 'home.ai.more')} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ol class="principles">
+        {aiPrinciples.map((p, i) => (
+          <li>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{p.title[lang]}</h3><p>{p.text[lang]}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t(lang, 'home.latest')}</h2>
+        <a class="link-arrow" href={localizedPath(lang, '/blog')}>{t(lang, 'home.all.posts')} →</a>
+      </div>
+      <PostList lang={lang} limit={3} />
+    </div>
+  </section>
+
   <Contact lang={lang} />
 </Base>
 
 <style>
-  .hero { display: flex; gap: 1.75rem; align-items: center; }
-  .portrait { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-  @media (max-width: 36rem) {
-    .hero { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-    .portrait { width: 120px; height: 120px; }
+  .hero {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+    padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: clamp(3rem, 7vw, 5.5rem);
+  }
+  .hero .badge { margin: 0 0 1.75rem; }
+  .hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.9rem); line-height: 1.06; margin-bottom: 1.5rem; }
+  .hero .lead { margin-bottom: 2rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; list-style: none; padding: 0; margin: 2.25rem 0 0; }
+  .stack li { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .stack li::before { content: '▹ '; color: var(--accent); }
+  .portrait { margin: 0; position: relative; justify-self: end; width: min(100%, 24rem); }
+  .portrait::before {
+    content: ''; position: absolute; inset: 1.1rem -1.1rem -1.1rem 1.1rem; border-radius: 28px;
+    border: 1px solid var(--border-strong); background:
+      radial-gradient(circle at 1px 1px, var(--border-strong) 1px, transparent 0) 0 0 / 14px 14px;
+  }
+  .portrait img { position: relative; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); }
+
+  .service { display: flex; flex-direction: column; }
+  .service p { color: var(--fg-soft); font-size: 0.98rem; flex: 1; }
+  .service .link-arrow { font-size: 0.9rem; }
+  .icon {
+    display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent); margin-bottom: 1.1rem;
+  }
+
+  .ai { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .ai .lead { margin-bottom: 1.75rem; }
+  .principles { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+  .principles li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; padding: 1.15rem 0; border-bottom: 1px solid var(--border); }
+  .principles .n { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); padding-top: 0.2rem; }
+  .principles h3 { font-size: 1.02rem; margin-bottom: 0.2rem; }
+  .principles p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 52rem) {
+    .hero { grid-template-columns: 1fr; }
+    .portrait { order: -1; justify-self: start; width: 9rem; }
+    .portrait::before { inset: 0.5rem -0.5rem -0.5rem 0.5rem; border-radius: 22px; }
+    .portrait img { border-radius: 22px; }
+    .ai { grid-template-columns: 1fr; }
   }
 </style>

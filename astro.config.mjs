@@ -6,6 +6,9 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://elbernie.github.io',
   base: '/site-perso',
+  markdown: {
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' } },
+  },
   i18n: {
     defaultLocale: 'fr',
     locales: ['fr', 'en'],

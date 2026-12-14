@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
 import PostList from '../PostList.astro';
 import { t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <Base lang={lang} title={t(lang, 'blog.title')}>
-  <h1>{t(lang, 'blog.title')}</h1>
-  <p class="lead">{t(lang, 'blog.intro')}</p>
-  <PostList lang={lang} />
+  <div class="wrap">
+    <PageHead eyebrow={t(lang, 'blog.eyebrow')} title={t(lang, 'blog.title')} lead={t(lang, 'blog.intro')} />
+    <div class="list"><PostList lang={lang} /></div>
+  </div>
 </Base>
+<style>.list { padding-bottom: 4rem; }</style>

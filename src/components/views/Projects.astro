@@ -1,30 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import ProjectCard from '../ProjectCard.astro';
+import Contact from '../Contact.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { projects } from '../../data/projects';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <Base lang={lang} title={t(lang, 'projects.title')}>
-  <h1>{t(lang, 'projects.title')}</h1>
-  <p class="lead">{t(lang, 'projects.intro')}</p>
-  <ul class="list">
-    {projects.map((p) => (
-      <li>
-        <h3>
-          {p.url ? <a href={p.url}>{p.title[lang]}</a> : p.title[lang]}
-          {p.status && <span class="status">{p.status[lang]}</span>}
-        </h3>
-        <p>{p.description[lang]}</p>
-        <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
-      </li>
-    ))}
-  </ul>
+  <div class="wrap">
+    <PageHead eyebrow={t(lang, 'projects.eyebrow')} title={t(lang, 'projects.title')} lead={t(lang, 'projects.intro')} />
+    <div class="grid grid-2">
+      {projects.map((p, i) => <ProjectCard project={p} lang={lang} index={i} />)}
+    </div>
+  </div>
+  <Contact lang={lang} />
 </Base>
-
-<style>
-  .status {
-    font-size: 0.75rem; font-weight: 500; color: var(--accent); border: 1px solid var(--accent);
-    border-radius: 999px; padding: 0.05rem 0.55rem; margin-left: 0.5rem; vertical-align: middle;
-  }
-</style>

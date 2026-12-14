@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { languages, localizedPath, stripLang, t, type Lang } from '../i18n/ui';
+import { contact } from '../data/contact';
 
 interface Props {
   lang: Lang;
@@ -9,19 +10,19 @@ interface Props {
 }
 const { lang, title, description } = Astro.props;
 const siteName = t(lang, 'site.name');
-const pageTitle = title ? `${title} · ${siteName}` : siteName;
+const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · ${t(lang, 'site.role')}`;
 const desc = description ?? t(lang, 'site.tagline');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const current = stripLang(Astro.url.pathname);
 const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
 const nav = [
-  { href: '/', key: 'nav.home' },
   { href: '/about', key: 'nav.about' },
   { href: '/projects', key: 'nav.projects' },
+  { href: '/ai', key: 'nav.ai' },
   { href: '/blog', key: 'nav.blog' },
 ] as const;
-const isActive = (href: string) =>
-  href === '/' ? current === '/' : current.replace(/\/$/, '').startsWith(href);
+const isActive = (href: string) => current.replace(/\/$/, '').startsWith(href);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -30,54 +31,151 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {(Object.keys(languages) as Lang[]).map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(localizedPath(l, current), Astro.site)} />
     ))}
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
+    <meta property="og:image" content={new URL(`${base}/bernard.jpg`, Astro.site)} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
-    <header class="wrap site-header">
-      <a class="brand" href={localizedPath(lang, '/')}>{siteName}</a>
-      <nav aria-label="Navigation">
-        {nav.map((item) => (
-          <a href={localizedPath(lang, item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-            {t(lang, item.key)}
-          </a>
-        ))}
-        <a class="lang" href={localizedPath(otherLang, current)} hreflang={otherLang} lang={otherLang}>
-          {otherLang.toUpperCase()}
+    <a class="skip sr-only" href="#main">{t(lang, 'a11y.skip')}</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href={localizedPath(lang, '/')} aria-label={t(lang, 'nav.home')}>
+          <span class="mono" aria-hidden="true">BA</span>
+          <span>{siteName}</span>
         </a>
-      </nav>
+        <nav id="site-nav" aria-label={t(lang, 'a11y.nav')}>
+          {nav.map((item) => (
+            <a href={localizedPath(lang, item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {t(lang, item.key)}
+            </a>
+          ))}
+        </nav>
+        <div class="tools">
+          <a class="icon-btn lang" href={localizedPath(otherLang, current)} hreflang={otherLang} lang={otherLang}
+             title={t(lang, 'lang.switch')}>
+            {otherLang.toUpperCase()}
+          </a>
+          <button class="icon-btn" type="button" id="theme-toggle" aria-label={t(lang, 'a11y.theme')} title={t(lang, 'a11y.theme')}>
+            <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <button class="icon-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label={t(lang, 'a11y.menu')}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
     </header>
-    <main class="wrap">
+
+    <main id="main">
       <slot />
     </main>
-    <footer class="wrap site-footer muted">
-      <span>© {new Date().getFullYear()} {siteName}</span>
-      <span>{t(lang, 'footer.made')}</span>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <p class="foot-name">{siteName}</p>
+          <p class="muted">{t(lang, 'footer.tagline')}</p>
+        </div>
+        <ul class="foot-links">
+          {contact.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="wrap foot-bottom muted">
+        <span>© {new Date().getFullYear()} {siteName}</span>
+        <span>{t(lang, 'footer.made')}</span>
+      </div>
     </footer>
+
+    <script>
+      const root = document.documentElement;
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+      const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const header = document.querySelector('.site-header');
+      menuBtn?.addEventListener('click', () => {
+        const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+        menuBtn.setAttribute('aria-expanded', String(open));
+        header?.classList.toggle('open', open);
+      });
+    </script>
   </body>
 </html>
 
 <style>
+  .skip:focus {
+    position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100; width: auto; height: auto; clip: auto;
+    padding: 0.5rem 0.9rem; background: var(--fg); color: var(--bg); border-radius: 8px;
+  }
   .site-header {
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 0.75rem; padding-top: 1.75rem; padding-bottom: 1.75rem;
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--border);
   }
-  .brand { font-weight: 600; color: var(--fg); text-decoration: none; }
-  nav { display: flex; gap: 1.1rem; flex-wrap: wrap; align-items: center; }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
-  nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.4em; }
-  .lang {
-    font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border);
-    border-radius: 4px; padding: 0.1rem 0.45rem;
+  .bar { display: flex; align-items: center; gap: 1.5rem; height: 4rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 600; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+  .brand:hover { color: var(--fg); }
+  .mono {
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9px;
+    background: var(--fg); color: var(--bg); font-family: var(--font-serif); font-size: 0.95rem; font-weight: 600; letter-spacing: 0;
   }
-  main { min-height: 60vh; padding-bottom: 3rem; }
-  .site-footer {
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-    border-top: 1px solid var(--border); padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.9rem;
+  nav { display: flex; gap: 0.25rem; margin-left: auto; }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+    padding: 0.4rem 0.75rem; border-radius: 8px; transition: color 0.15s, background 0.15s;
   }
+  nav a:hover { color: var(--fg); background: var(--border); }
+  nav a[aria-current='page'] { color: var(--fg); background: var(--bg-elev); box-shadow: inset 0 0 0 1px var(--border); }
+  .tools { display: flex; gap: 0.4rem; align-items: center; }
+  .icon-btn {
+    display: inline-grid; place-items: center; height: 2.25rem; min-width: 2.25rem; padding: 0 0.55rem;
+    border: 1px solid var(--border); border-radius: 9px; background: var(--bg-elev); color: var(--fg-soft);
+    cursor: pointer; font: 600 0.75rem/1 var(--font-mono); text-decoration: none; transition: border-color 0.15s, color 0.15s;
+  }
+  .icon-btn:hover { border-color: var(--border-strong); color: var(--fg); text-decoration: none; }
+  :global([data-theme='dark']) .sun { display: none; }
+  :global([data-theme='light']) .moon { display: none; }
+  .menu-btn { display: none; }
+
+  @media (max-width: 44rem) {
+    .bar { gap: 0.75rem; }
+    .menu-btn { display: inline-grid; }
+    .tools { margin-left: auto; }
+    nav {
+      position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0.15rem;
+      padding: 0.75rem 1.5rem 1.25rem; background: var(--bg); border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .site-header.open nav { display: flex; }
+    nav a { padding: 0.7rem 0.75rem; font-size: 1.05rem; }
+  }
+
+  main { min-height: 60vh; }
+  .site-footer { border-top: 1px solid var(--border); margin-top: 2rem; background: var(--bg-elev); }
+  .foot { display: flex; justify-content: space-between; align-items: start; gap: 1.5rem; flex-wrap: wrap; padding-top: 2.5rem; padding-bottom: 1.5rem; }
+  .foot p { margin: 0; }
+  .foot-name { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; }
+  .foot-links { display: flex; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .foot-links a { color: var(--fg-soft); text-decoration: none; font-weight: 500; }
+  .foot-links a:hover { color: var(--accent); }
+  .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.85rem; padding-bottom: 2rem; }
 </style>

@@ -6,12 +6,34 @@ const { lang, limit } = Astro.props;
 const posts = (await getPosts(lang)).slice(0, limit);
 ---
 {posts.length === 0 ? <p class="muted">{t(lang, 'blog.empty')}</p> : (
-  <ul class="list">
+  <ul class="posts">
     {posts.map((post) => (
       <li>
-        <h3><a href={localizedPath(lang, `/blog/${post.slug}`)}>{post.data.title}</a></h3>
-        <p class="muted"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time> · {post.data.description}</p>
+        <a class="post" href={localizedPath(lang, `/blog/${post.slug}`)}>
+          <p class="meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{post.minutes} {t(lang, 'blog.minutes')}</span>
+          </p>
+          <h3>{post.data.title}</h3>
+          <p class="desc">{post.data.description}</p>
+          <span class="read">{t(lang, 'blog.read')} <span aria-hidden="true">→</span></span>
+        </a>
       </li>
     ))}
   </ul>
 )}
+
+<style>
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .post {
+    display: block; padding: 1.5rem 1.6rem; border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--bg-elev); color: inherit; text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .post:hover { border-color: var(--border-strong); box-shadow: var(--shadow); color: inherit; }
+  .post:hover h3 { color: var(--accent); }
+  .meta { display: flex; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.6rem; }
+  h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.45rem; letter-spacing: -0.015em; margin: 0 0 0.5rem; transition: color 0.15s; }
+  .desc { color: var(--fg-soft); margin: 0 0 0.9rem; max-width: 48rem; }
+  .read { font-size: 0.9rem; font-weight: 500; color: var(--accent); }
+</style>

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import Contact from '../Contact.astro';
+import Icon from '../Icon.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { aiExample, aiPrinciples, aiTools, aiUses } from '../../data/ai';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} title={t(lang, 'ai.title')} description={t(lang, 'ai.intro')}>
+  <div class="wrap">
+    <PageHead eyebrow={t(lang, 'ai.eyebrow')} title={t(lang, 'ai.title')} lead={t(lang, 'ai.intro')}>
+      <ul class="tags tools" aria-label={t(lang, 'ai.tools')}>{aiTools[lang].map((x) => <li>{x}</li>)}</ul>
+    </PageHead>
+
+    <section class="block">
+      <h2>{t(lang, 'ai.uses')}</h2>
+      <div class="grid grid-2">
+        {aiUses.map((u) => (
+          <article class="card">
+            <h3>{u.title[lang]}</h3>
+            <p>{u.text[lang]}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>{t(lang, 'ai.principles')}</h2>
+      <ol class="rules">
+        {aiPrinciples.map((p) => (
+          <li>
+            <span class="check"><Icon name="check" /></span>
+            <div><h3>{p.title[lang]}</h3><p>{p.text[lang]}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="block">
+      <div class="example">
+        <h2>{t(lang, 'ai.example')}</h2>
+        <p>{aiExample[lang]}</p>
+        <ol class="flow" aria-hidden="true">
+          <li>{lang === 'fr' ? 'Besoin' : 'Request'}</li>
+          <li>{lang === 'fr' ? 'Branche + PR' : 'Branch + PR'}</li>
+          <li>{lang === 'fr' ? 'Relecture' : 'Review'}</li>
+          <li>{lang === 'fr' ? 'Fusion' : 'Merge'}</li>
+          <li>{lang === 'fr' ? 'Déploiement' : 'Deploy'}</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+  <Contact lang={lang} />
+</Base>
+
+<style>
+  .tools { margin-top: 1.5rem; }
+  .block { padding: 2.5rem 0; }
+  .card p { color: var(--fg-soft); font-size: 0.98rem; margin: 0; }
+  .card h3 { margin-bottom: 0.5rem; }
+  .rules { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 2.5rem; }
+  .rules li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.9rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+  .check { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+  .rules p { margin: 0; color: var(--fg-soft); font-size: 0.98rem; }
+  .example {
+    border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); padding: clamp(1.5rem, 4vw, 2.5rem);
+    background:
+      radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0) 0 0 / 16px 16px,
+      var(--bg-elev);
+  }
+  .example p { max-width: 46rem; color: var(--fg-soft); }
+  .flow { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1.5rem 0 0; counter-reset: s; }
+  .flow li {
+    counter-increment: s; font-family: var(--font-mono); font-size: 0.78rem; padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border-strong); border-radius: 999px; background: var(--bg-elev); color: var(--fg-soft);
+  }
+  .flow li::before { content: counter(s) ' '; color: var(--accent); }
+  .flow li:not(:last-child)::after { content: ' →'; color: var(--muted); }
+</style>

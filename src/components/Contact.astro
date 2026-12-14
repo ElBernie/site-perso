@@ -1,21 +1,51 @@
 ---
 import { t, type Lang } from '../i18n/ui';
 import { contact } from '../data/contact';
+import Icon from './Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const icons = { Email: 'mail', LinkedIn: 'linkedin', GitHub: 'github' } as const;
 ---
-<section id="contact">
-  <h2>{t(lang, 'contact.title')}</h2>
-  <p>{t(lang, 'contact.text')}</p>
-  <ul class="contact">
-    {contact.map((c) => (
-      <li><span class="muted">{c.label}</span> <a href={c.href}>{c.text}</a></li>
-    ))}
-  </ul>
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <p class="eyebrow">{t(lang, 'contact.eyebrow')}</p>
+        <h2>{t(lang, 'contact.title')}</h2>
+        <p class="text">{t(lang, 'contact.text')}</p>
+      </div>
+      <ul class="links">
+        {contact.map((c) => (
+          <li>
+            <a href={c.href}>
+              <Icon name={icons[c.label as keyof typeof icons]} />
+              <span><span class="label">{c.label}</span><span class="value">{c.text}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
 </section>
 
 <style>
-  .contact { list-style: none; padding: 0; }
-  .contact li { margin-bottom: 0.35rem; }
-  .contact span { display: inline-block; min-width: 5.5rem; }
+  .cta {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center;
+    padding: clamp(1.75rem, 4vw, 3rem); border-radius: calc(var(--radius) + 6px);
+    background: var(--fg); color: var(--bg);
+  }
+  .cta h2 { color: var(--bg); font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .cta .eyebrow { color: color-mix(in srgb, var(--bg) 65%, var(--accent)); }
+  .text { color: color-mix(in srgb, var(--bg) 78%, var(--fg)); margin: 0; max-width: 28rem; }
+  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .links a {
+    display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 12px;
+    color: var(--bg); text-decoration: none; border: 1px solid color-mix(in srgb, var(--bg) 18%, transparent);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .links a:hover { background: color-mix(in srgb, var(--bg) 8%, transparent); border-color: color-mix(in srgb, var(--bg) 35%, transparent); }
+  .links a > span { display: flex; flex-direction: column; min-width: 0; }
+  .label { font-size: 0.75rem; font-family: var(--font-mono); opacity: 0.65; }
+  .value { font-weight: 500; overflow-wrap: anywhere; }
+  @media (max-width: 48rem) { .cta { grid-template-columns: 1fr; gap: 1.75rem; } }
 </style>

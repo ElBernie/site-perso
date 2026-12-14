@@ -1,16 +1,42 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Contact from '../Contact.astro';
 import { formatDate, localizedPath, t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang; post: any }
 const { lang, post } = Astro.props;
 const { Content } = await render(post);
+const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/bernard.jpg`;
 ---
 <Base lang={lang} title={post.data.title} description={post.data.description}>
-  <article>
-    <p><a href={localizedPath(lang, '/blog')}>{t(lang, 'blog.back')}</a></p>
-    <h1>{post.data.title}</h1>
-    <p class="muted"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time></p>
-    <Content />
+  <article class="wrap prose-wrap">
+    <header class="post-head">
+      <a class="back" href={localizedPath(lang, '/blog')}>← {t(lang, 'blog.back')}</a>
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+      <div class="byline">
+        <img src={photo} alt="" width="40" height="40" />
+        <div>
+          <p class="author">{t(lang, 'site.name')}</p>
+          <p class="meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+            <span aria-hidden="true"> · </span>{post.minutes} {t(lang, 'blog.minutes')}
+          </p>
+        </div>
+      </div>
+    </header>
+    <div class="prose"><Content /></div>
   </article>
+  <Contact lang={lang} />
 </Base>
+
+<style>
+  .post-head { padding: clamp(2.5rem, 6vw, 4rem) 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; }
+  .back { display: inline-block; font-size: 0.9rem; font-weight: 500; text-decoration: none; margin-bottom: 2rem; }
+  .post-head h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); }
+  .byline { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.75rem; }
+  .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .byline p { margin: 0; line-height: 1.4; }
+  .author { font-weight: 600; font-size: 0.95rem; }
+  .meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+</style>
