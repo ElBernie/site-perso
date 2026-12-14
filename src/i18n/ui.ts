@@ -171,7 +171,7 @@ export function t(lang: Lang, key: UiKey): string {
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Construit une URL interne : localizedPath('en', '/blog') -> /site-perso/en/blog/ */
+/** Construit une URL interne : localizedPath('en', '/blog') -> /en/blog/ */
 export function localizedPath(lang: Lang, path = '/'): string {
   const clean = ('/' + path).replace(/\/+/g, '/').replace(/\/$/, '');
   const prefix = lang === defaultLang ? '' : `/${lang}`;
