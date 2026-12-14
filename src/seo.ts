@@ -1,5 +1,5 @@
 import { contact } from './data/contact';
-import { localizedPath, t, type Lang } from './i18n/ui';
+import { localizedPath, t, type SiteLang } from './i18n/ui';
 
 /** URL absolue d'un chemin interne (base comprise). */
 export const abs = (path: string, site: URL | undefined) => new URL(path, site).toString();
@@ -11,7 +11,7 @@ export const ids = (site: URL | undefined) => ({
 });
 
 /** Graphe commun à toutes les pages : le site et son auteur. */
-export function baseGraph(lang: Lang, site: URL | undefined) {
+export function baseGraph(lang: SiteLang, site: URL | undefined) {
   const id = ids(site);
   const sameAs = contact.filter((c) => c.href.startsWith('https://')).map((c) => c.href);
   return [
@@ -21,7 +21,7 @@ export function baseGraph(lang: Lang, site: URL | undefined) {
       url: abs(localizedPath('fr', '/'), site),
       name: t(lang, 'site.name'),
       description: t(lang, 'site.tagline'),
-      inLanguage: ['fr', 'en'],
+      inLanguage: ['fr', 'en', 'br'],
       author: { '@id': id.person },
     },
     {
