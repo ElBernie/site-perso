@@ -1,0 +1,17 @@
+[package]
+name = "carte"
+version = "0.1.0"
+edition = "2024"
+description = "Carte de visite en PDF, générée dans le navigateur (Rust → WebAssembly)"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
