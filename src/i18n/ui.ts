@@ -80,7 +80,6 @@ export const ui = {
     'contact.title': 'Travaillons ensemble',
     'contact.text': 'Pour un poste, un projet pro bono ou simplement échanger, écrivez-moi.',
     'footer.tagline': 'Développeur fullstack à Douarnenez, en Bretagne.',
-    'footer.made': 'Fait avec Astro, hébergé sur GitHub Pages',
   },
   en: {
     'site.name': 'Bernard Arroues',
@@ -159,7 +158,6 @@ export const ui = {
     'contact.title': 'Let’s work together',
     'contact.text': 'For a job, a pro bono project or just a chat, feel free to get in touch.',
     'footer.tagline': 'Full-stack developer in Douarnenez, Brittany.',
-    'footer.made': 'Built with Astro, hosted on GitHub Pages',
   },
 } as const;
 
