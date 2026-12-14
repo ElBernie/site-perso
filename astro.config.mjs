@@ -2,11 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Site servi sur GitHub Pages : https://elbernie.github.io/site-perso/
-// Avec un domaine perso plus tard : mettre `site` sur le domaine et retirer `base`.
+// Site servi sur GitHub Pages avec le domaine perso (public/CNAME) : https://bernardarroues.dev/
 export default defineConfig({
-  site: 'https://elbernie.github.io',
-  base: '/site-perso',
+  site: 'https://bernardarroues.dev',
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-GB' } },

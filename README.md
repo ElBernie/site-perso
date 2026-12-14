@@ -7,7 +7,7 @@ Construit avec [Astro](https://astro.build), déployé sur GitHub Pages.
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321/site-perso/
+npm run dev      # http://localhost:4321/
 npm run build    # génère dist/
 ```
 
@@ -30,4 +30,4 @@ Pour un article traduit, utiliser le **même nom de fichier** dans `fr/` et `en/
 Chaque push sur `main` lance `.github/workflows/deploy.yml`, qui publie le site sur
 GitHub Pages (Settings → Pages → Source : GitHub Actions).
 
-Pour passer à un domaine perso : dans `astro.config.mjs`, mettre `site` sur le domaine et supprimer `base`.
+Domaine perso : https://bernardarroues.dev (fichier `public/CNAME`, `site` dans `astro.config.mjs`, Custom domain + Enforce HTTPS dans Settings → Pages).
