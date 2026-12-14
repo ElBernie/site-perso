@@ -3,7 +3,14 @@ import Base from '../layouts/Base.astro';
 import { localizedPath } from '../i18n/ui';
 ---
 <Base lang="fr" title="404">
-  <h1>Page introuvable</h1>
-  <p class="lead">Page not found.</p>
-  <p><a href={localizedPath('fr', '/')}>Retour à l’accueil</a> · <a href={localizedPath('en', '/')}>Back to home</a></p>
+  <div class="wrap nf">
+    <p class="eyebrow">Erreur 404</p>
+    <h1>Page introuvable</h1>
+    <p class="lead">Cette page n’existe pas ou a été déplacée. <span lang="en">This page does not exist or has moved.</span></p>
+    <div class="buttons">
+      <a class="button primary" href={localizedPath('fr', '/')}>Retour à l’accueil</a>
+      <a class="button" href={localizedPath('en', '/')} lang="en">Back to home</a>
+    </div>
+  </div>
 </Base>
+<style>.nf { padding: clamp(4rem, 12vw, 8rem) 1.5rem; }</style>
