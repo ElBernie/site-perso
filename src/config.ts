@@ -16,8 +16,8 @@ import type { Lang } from './i18n/ui';
 const fromEnv = (process.env.PACK ?? '').split(',').map((s) => s.trim());
 
 export const pack = {
-  recrutement: true || fromEnv.includes('recrutement'),
-  prestations: true || fromEnv.includes('prestations'),
+  recrutement: false || fromEnv.includes('recrutement'),
+  prestations: false || fromEnv.includes('prestations'),
   /** Date à partir de laquelle vous êtes disponible (affichée dans le bandeau et la page). */
   disponibilite: { fr: 'février 2027', en: 'February 2027' } satisfies Record<Lang, string>,
 };
