@@ -8,7 +8,7 @@ const icons = { Email: 'mail', LinkedIn: 'linkedin', GitHub: 'github' } as const
 ---
 <section id="contact" class="section">
   <div class="wrap">
-    <div class="cta">
+    <div class="cta cta-block">
       <div>
         <p class="eyebrow">{t(lang, 'contact.eyebrow')}</p>
         <h2>{t(lang, 'contact.title')}</h2>
@@ -20,6 +20,7 @@ const icons = { Email: 'mail', LinkedIn: 'linkedin', GitHub: 'github' } as const
             <a href={c.href}>
               <Icon name={icons[c.label as keyof typeof icons]} />
               <span><span class="label">{c.label}</span><span class="value">{c.text}</span></span>
+              <span class="go" aria-hidden="true">→</span>
             </a>
           </li>
         ))}
@@ -29,23 +30,21 @@ const icons = { Email: 'mail', LinkedIn: 'linkedin', GitHub: 'github' } as const
 </section>
 
 <style>
-  .cta {
-    display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center;
-    padding: clamp(1.75rem, 4vw, 3rem); border-radius: calc(var(--radius) + 6px);
-    background: var(--fg); color: var(--bg);
-  }
-  .cta h2 { color: var(--bg); font-size: clamp(1.9rem, 4vw, 2.6rem); }
-  .cta .eyebrow { color: color-mix(in srgb, var(--bg) 65%, var(--accent)); }
-  .text { color: color-mix(in srgb, var(--bg) 78%, var(--fg)); margin: 0; max-width: 28rem; }
+  .cta { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; }
+  .cta h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .text { margin: 0; max-width: 28rem; }
   .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
   .links a {
-    display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 12px;
-    color: var(--bg); text-decoration: none; border: 1px solid color-mix(in srgb, var(--bg) 18%, transparent);
+    display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 12px; min-height: 3.5rem;
+    color: var(--cta-fg); text-decoration: none; border: 1px solid var(--cta-line);
     transition: background 0.15s, border-color 0.15s;
   }
-  .links a:hover { background: color-mix(in srgb, var(--bg) 8%, transparent); border-color: color-mix(in srgb, var(--bg) 35%, transparent); }
+  .links a:hover { background: color-mix(in srgb, var(--cta-fg) 7%, transparent); border-color: color-mix(in srgb, var(--cta-fg) 40%, transparent); }
+  .links a:focus-visible { outline-color: var(--cta-fg); }
   .links a > span { display: flex; flex-direction: column; min-width: 0; }
-  .label { font-size: 0.75rem; font-family: var(--font-mono); opacity: 0.65; }
+  .label { font-size: 0.75rem; font-family: var(--font-mono); color: var(--cta-muted); }
   .value { font-weight: 500; overflow-wrap: anywhere; }
+  .go { margin-left: auto; color: var(--cta-muted); transition: transform 0.15s, color 0.15s; }
+  .links a:hover .go { transform: translateX(3px); color: var(--cta-fg); }
   @media (max-width: 48rem) { .cta { grid-template-columns: 1fr; gap: 1.75rem; } }
 </style>

@@ -55,7 +55,7 @@ const mailto = `${email.href}?subject=${encodeURIComponent(t(lang, 'probono.mail
 
   <section class="section">
     <div class="wrap">
-      <div class="cta">
+      <div class="cta cta-block">
         <div>
           <h2>{t(lang, 'probono.cta.title')}</h2>
           <p>{t(lang, 'probono.cta.text')}</p>
@@ -82,12 +82,7 @@ const mailto = `${email.href}?subject=${encodeURIComponent(t(lang, 'probono.mail
   .limits { color: var(--fg-soft); max-width: 46rem; padding-left: 1.2rem; }
   .limits li { margin-bottom: 0.5rem; }
   .limits li::marker { color: var(--accent); }
-  .cta {
-    display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
-    padding: clamp(1.75rem, 4vw, 3rem); border-radius: calc(var(--radius) + 6px); background: var(--fg); color: var(--bg);
-  }
-  .cta h2 { color: var(--bg); margin-bottom: 0.5rem; }
-  .cta p { margin: 0; max-width: 34rem; color: color-mix(in srgb, var(--bg) 78%, var(--fg)); }
-  .button.invert { background: var(--bg); color: var(--fg); border-color: var(--bg); }
-  .button.invert:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .cta h2 { margin-bottom: 0.5rem; }
+  .cta p { margin: 0; max-width: 34rem; }
 </style>
