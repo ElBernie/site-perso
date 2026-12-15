@@ -1,4 +1,5 @@
 import { contact } from './data/contact';
+import { packActive } from './config';
 import { localizedPath, t, type Lang } from './i18n/ui';
 
 /** URL absolue d'un chemin interne (base comprise). */
@@ -31,7 +32,8 @@ export function baseGraph(lang: Lang, site: URL | undefined) {
       jobTitle: t(lang, 'site.role'),
       url: abs(localizedPath('fr', '/'), site),
       image: abs(localizedPath('fr', '/bernard.jpg').replace(/\/$/, ''), site),
-      worksFor: { '@type': 'Organization', name: 'Maison Cadiou', url: 'https://klosup.fr' },
+      // Masqué quand le pack entreprises est actif.
+      ...(packActive ? {} : { worksFor: { '@type': 'Organization', name: 'Maison Cadiou', url: 'https://klosup.fr' } }),
       homeLocation: {
         '@type': 'Place',
         address: { '@type': 'PostalAddress', addressLocality: 'Douarnenez', addressRegion: 'Bretagne', addressCountry: 'FR' },

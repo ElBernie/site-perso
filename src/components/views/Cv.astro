@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { contact } from '../../data/contact';
+import { cv } from '../../data/cv';
+import { cvSummary } from '../../data/entreprises';
+import { projects } from '../../data/projects';
+import { pack, withDate } from '../../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const data = cv[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [...contact, { label: 'Web', href: 'https://bernardarroues.dev', text: 'bernardarroues.dev' }];
+---
+<Base lang={lang} title={t(lang, 'cv.title')} description={t(lang, 'meta.cv')}>
+  <div class="wrap">
+    <div class="buttons tools-bar no-print">
+      <a class="button primary" href={`${base}/cv/bernard-arroues-cv-${lang}.pdf`} download><Icon name="download" /> {t(lang, 'about.cv')}</a>
+      <button class="button" type="button" onclick="window.print()">{t(lang, 'cv.print')}</button>
+    </div>
+
+    <article class="sheet">
+      <header class="top">
+        <img src={`${base}/bernard.jpg`} alt="" width="88" height="88" />
+        <div>
+          <h1>Bernard Arroues</h1>
+          <p class="role">{t(lang, 'site.role')} · Douarnenez (29)</p>
+          {pack.recrutement && <p class="avail"><span class="dot" aria-hidden="true"></span>{withDate(lang, t(lang, 'companies.available'))}</p>}
+        </div>
+        <ul class="links" aria-label={t(lang, 'cv.contact')}>
+          {links.map((c) => <li><a href={c.href}>{c.text}</a></li>)}
+        </ul>
+      </header>
+
+      <section>
+        <h2>{t(lang, 'cv.profile')}</h2>
+        <p>{cvSummary[lang]}</p>
+      </section>
+
+      <div class="cols">
+        <div>
+          <section>
+            <h2>{t(lang, 'about.experience')}</h2>
+            {data.experience.map((e) => (
+              <div class="item">
+                <h3>{e.what}{(e.cv?.where ?? e.where) && <> · {e.cv?.where ?? e.where}</>}</h3>
+                <p class="when">{e.when}</p>
+                {(e.cv?.note ?? e.note) && <p>{e.cv?.note ?? e.note}</p>}
+              </div>
+            ))}
+          </section>
+          <section>
+            <h2>{t(lang, 'cv.projects')}</h2>
+            {projects.filter((p) => !p.url).map((p) => (
+              <div class="item">
+                <h3>{p.title[lang]}{p.status && <span class="when"> · {p.status[lang]}</span>}</h3>
+                <p>{p.description[lang].split(/(?<=\.)\s/)[0]}</p>
+                <p class="when">{p.tags.join(' · ')}</p>
+              </div>
+            ))}
+          </section>
+        </div>
+        <aside>
+          <section>
+            <h2>{t(lang, 'about.skills')}</h2>
+            {data.skills.map((s) => (
+              <div class="skill"><h3>{s.group}</h3><p>{s.items.join(', ')}</p></div>
+            ))}
+          </section>
+          <section>
+            <h2>{t(lang, 'about.education')}</h2>
+            {data.education.map((e) => (
+              <div class="item"><h3>{e.what}</h3><p class="when">{e.where} · {e.when}</p></div>
+            ))}
+          </section>
+        </aside>
+      </div>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .tools-bar { padding: 2rem 0 1.5rem; }
+  .sheet {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 3rem); margin-bottom: 3rem; font-size: 0.95rem; max-width: 60rem;
+  }
+  .top { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center; padding-bottom: 1.25rem; border-bottom: 2px solid var(--fg); }
+  .top img { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; }
+  h1 { font-size: 2rem; margin: 0; }
+  .role { margin: 0.2rem 0 0; color: var(--fg-soft); }
+  .avail { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0 0; font-size: 0.85rem; font-weight: 600; }
+  .links { list-style: none; margin: 0; padding: 0; text-align: right; font-size: 0.85rem; display: grid; gap: 0.15rem; }
+  .links a { color: var(--fg-soft); text-decoration: none; }
+  h2 { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 1.4rem 0 0.6rem; }
+  h3 { font-size: 0.98rem; margin: 0; }
+  section > p, .item p, .skill p { margin: 0.2rem 0 0; color: var(--fg-soft); line-height: 1.5; }
+  .item { margin-bottom: 0.8rem; }
+  .when { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted) !important; font-weight: 400; }
+  .skill { margin-bottom: 0.55rem; }
+  .skill h3 { font-size: 0.85rem; }
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; }
+  @media (max-width: 44rem) {
+    .top { grid-template-columns: auto 1fr; }
+    .links { grid-column: 1 / -1; text-align: left; }
+    .cols { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 12mm 14mm; }
+    :global(.site-header), :global(.site-footer), :global(.pack-banner), :global(.skip), .no-print { display: none !important; }
+    :global(html), :global(body) { background: #fff !important; color: #111 !important; }
+    :global(main) { padding: 0 !important; }
+    .wrap { padding: 0; max-width: none; }
+    .sheet { border: 0; padding: 0; margin: 0; background: none; font-size: 9.6pt; max-width: none; }
+    .top { grid-template-columns: auto 1fr auto; }
+    .links { grid-column: auto; text-align: right; }
+    .cols { grid-template-columns: 1.6fr 1fr; gap: 1.5rem; }
+    h2 { margin-top: 0.9rem; }
+    .item, .skill { break-inside: avoid; }
+  }
+</style>

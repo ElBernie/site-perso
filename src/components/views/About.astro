@@ -3,73 +3,31 @@ import Base from '../../layouts/Base.astro';
 import { ids } from '../../seo';
 import Contact from '../Contact.astro';
 import PageHead from '../PageHead.astro';
-import { t, type Lang } from '../../i18n/ui';
+import { localizedPath, t, type Lang } from '../../i18n/ui';
+import { cv } from '../../data/cv';
+import { pack, packActive } from '../../config';
+import Icon from '../Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-interface Entry { when: string; what: string; where: string; url?: string; note?: string }
-
-const cv: Record<Lang, { experience: Entry[]; education: Entry[]; skills: { group: string; items: string[] }[] }> = {
-  fr: {
-    experience: [
-      {
-        when: 'Depuis septembre 2026', what: 'Développeur web', where: 'Maison Cadiou', url: 'https://klosup.fr',
-        note: 'Développement et évolution du site e-commerce klosup.fr, au sein d’un groupe breton spécialisé dans l’aménagement extérieur.',
-      },
-      {
-        when: '2020 – 2025', what: 'Développeur fullstack', where: 'Freelance',
-        note: 'Conception d’applications web et mobiles de bout en bout : front-end React / Next.js, API REST et GraphQL en Node.js, bases de données, déploiement, noms de domaine, SEO et GEO (référencement par les IA).',
-      },
-    ],
-    education: [
-      { when: '2022 – 2023', what: 'Titre professionnel Développeur web et web mobile', where: 'O’Clock' },
-      { when: 'En continu', what: 'Autoformation : Node.js, NestJS, Rust', where: 'Udemy, documentation et veille' },
-      { when: '2014', what: 'Baccalauréat économique et social', where: 'Lycée Jean-Marie Le Bris, Douarnenez' },
-    ],
-    skills: [
-      { group: 'Langages', items: ['TypeScript', 'JavaScript', 'Rust', 'Python (notions)'] },
-      { group: 'Front-end', items: ['React', 'Next.js', 'TanStack', 'React Native'] },
-      { group: 'Back-end', items: ['Node.js', 'NestJS', 'Express', 'Axum', 'REST', 'GraphQL', 'gRPC'] },
-      { group: 'Données et infra', items: ['PostgreSQL', 'MongoDB', 'InfluxDB', 'Redis', 'Kafka', 'RabbitMQ', 'Docker'] },
-      { group: 'IA', items: ['Claude Code', 'Agents de code', 'GEO'] },
-      { group: 'Web', items: ['SEO', 'Déploiement', 'Noms de domaine'] },
-      { group: 'Langues', items: ['Français', 'Anglais technique'] },
-    ],
-  },
-  en: {
-    experience: [
-      {
-        when: 'Since September 2026', what: 'Web developer', where: 'Maison Cadiou', url: 'https://klosup.fr',
-        note: 'Building and improving the klosup.fr e-commerce site for a Breton group specialising in outdoor fittings.',
-      },
-      {
-        when: '2020 – 2025', what: 'Full-stack developer', where: 'Freelance',
-        note: 'End-to-end web and mobile applications: React / Next.js front ends, REST and GraphQL APIs in Node.js, databases, deployment, domain names, SEO and GEO (optimisation for AI search engines).',
-      },
-    ],
-    education: [
-      { when: '2022 – 2023', what: 'French state certification “Web and mobile web developer”', where: 'O’Clock' },
-      { when: 'Ongoing', what: 'Self-study: Node.js, NestJS, Rust', where: 'Udemy, documentation and tech watch' },
-      { when: '2014', what: 'Baccalauréat (economics and social sciences)', where: 'Lycée Jean-Marie Le Bris, Douarnenez' },
-    ],
-    skills: [
-      { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Rust', 'Python (basics)'] },
-      { group: 'Front end', items: ['React', 'Next.js', 'TanStack', 'React Native'] },
-      { group: 'Back end', items: ['Node.js', 'NestJS', 'Express', 'Axum', 'REST', 'GraphQL', 'gRPC'] },
-      { group: 'Data and infrastructure', items: ['PostgreSQL', 'MongoDB', 'InfluxDB', 'Redis', 'Kafka', 'RabbitMQ', 'Docker'] },
-      { group: 'AI', items: ['Claude Code', 'Coding agents', 'GEO'] },
-      { group: 'Web', items: ['SEO', 'Deployment', 'Domain names'] },
-      { group: 'Spoken languages', items: ['French (native)', 'English (technical)'] },
-    ],
-  },
-};
-const data = cv[lang];
+const raw = cv[lang];
+// Pack entreprises actif : on n'affiche pas le nom de l'employeur actuel (version anonyme de src/data/cv.ts).
+const data = packActive
+  ? { ...raw, experience: raw.experience.map((e) => (e.cv ? { ...e, where: e.cv.where ?? e.where, note: e.cv.note ?? e.note, url: undefined } : e)) }
+  : raw;
 ---
 <Base lang={lang} title={t(lang, 'nav.about')} description={t(lang, 'meta.about')} jsonLd={[
   { '@type': 'ProfilePage', url: new URL(Astro.url.pathname, Astro.site).toString(), inLanguage: lang, mainEntity: { '@id': ids(Astro.site).person } },
 ]}>
   <div class="wrap">
-    <PageHead eyebrow={t(lang, 'about.eyebrow')} title={t(lang, 'about.title')} lead={t(lang, 'about.intro')} />
+    <PageHead eyebrow={t(lang, 'about.eyebrow')} title={t(lang, 'about.title')} lead={t(lang, 'about.intro')}>
+      {pack.recrutement && (
+        <div class="buttons head-cta">
+          <a class="button primary" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/cv/bernard-arroues-cv-${lang}.pdf`} download><Icon name="download" /> {t(lang, 'about.cv')}</a>
+          <a class="button" href={localizedPath(lang, '/cv')}>{t(lang, 'cv.online')}</a>
+        </div>
+      )}
+    </PageHead>
 
     <div class="cv">
       <section>
@@ -78,7 +36,7 @@ const data = cv[lang];
           {data.experience.map((e, i) => (
             <li class:list={[{ current: i === 0 }]}>
               <p class="when">{e.when}</p>
-              <h3>{e.what} <span class="where">· {e.url ? <a href={e.url}>{e.where}</a> : e.where}</span></h3>
+              <h3>{e.what} {e.where && <span class="where">· {e.url ? <a href={e.url}>{e.where}</a> : e.where}</span>}</h3>
               {e.note && <p>{e.note}</p>}
             </li>
           ))}
@@ -116,6 +74,7 @@ const data = cv[lang];
 </Base>
 
 <style>
+  .head-cta { margin-top: 1.75rem; }
   .cv { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); padding-bottom: 2rem; }
   .cv h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
   .timeline { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--border-strong); }

@@ -1,0 +1,9 @@
+---
+// Pages du pack entreprises, construites seulement si les interrupteurs de src/config.ts sont actifs.
+import Companies from './Companies.astro';
+import Cv from './Cv.astro';
+import type { Lang } from '../../i18n/ui';
+interface Props { lang: Lang; page: string }
+const { lang, page } = Astro.props;
+---
+{page === 'cv' ? <Cv lang={lang} /> : <Companies lang={lang} />}

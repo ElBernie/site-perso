@@ -4,6 +4,7 @@ import PageHead from '../PageHead.astro';
 import Icon from '../Icon.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { contact } from '../../data/contact';
+import { pack } from '../../config';
 import { proBonoLimits, proBonoSteps, proBonoWhat, proBonoWho } from '../../data/probono';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,7 +13,7 @@ const mailto = `${email.href}?subject=${encodeURIComponent(t(lang, 'probono.mail
 ---
 <Base lang={lang} title={t(lang, 'probono.title')} description={t(lang, 'meta.probono')}>
   <div class="wrap">
-    <PageHead eyebrow={t(lang, 'probono.eyebrow')} title={t(lang, 'probono.title')} lead={t(lang, 'probono.intro')}>
+    <PageHead eyebrow={t(lang, 'probono.eyebrow')} title={t(lang, 'probono.title')} lead={t(lang, pack.prestations ? 'probono.intro.services' : 'probono.intro')}>
       <div class="buttons head-cta">
         <a class="button primary" href={mailto}>{t(lang, 'probono.cta.button')} <span class="arrow" aria-hidden="true">→</span></a>
       </div>

@@ -8,6 +8,7 @@ import { localizedPath, t, type Lang } from '../../i18n/ui';
 import { projects } from '../../data/projects';
 import { services } from '../../data/services';
 import { aiHomeSummary, aiPrinciples } from '../../data/ai';
+import { pack, withDate } from '../../config';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/bernard.jpg`;
@@ -16,7 +17,9 @@ const stack = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Rust', 'PostgreSQL'
 <Base lang={lang} description={t(lang, 'meta.home')}>
   <section class="hero wrap">
     <div class="hero-text">
-      <a class="badge badge-link" href={localizedPath(lang, '/pro-bono')} title={t(lang, 'probono.home')}><span class="dot" aria-hidden="true"></span>{t(lang, 'home.badge')} <span aria-hidden="true">→</span></a>
+      {pack.recrutement || pack.prestations
+        ? <a class="badge badge-link" href={localizedPath(lang, '/companies')}><span class="dot" aria-hidden="true"></span>{withDate(lang, t(lang, pack.recrutement ? 'home.badge.hire' : 'home.badge.services'))} <span aria-hidden="true">→</span></a>
+        : <a class="badge badge-link" href={localizedPath(lang, '/pro-bono')} title={t(lang, 'probono.home')}><span class="dot" aria-hidden="true"></span>{t(lang, 'home.badge')} <span aria-hidden="true">→</span></a>}
       <p class="eyebrow">{t(lang, 'home.eyebrow')}</p>
       <h1>{t(lang, 'home.title')}</h1>
       <p class="lead">{t(lang, 'home.intro')}</p>
