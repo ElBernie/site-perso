@@ -27,7 +27,9 @@ export async function GET({ site }: { site: URL }) {
     '',
     `> ${t('en', 'meta.home')}`,
     '',
-    'Bernard Arroues is a full-stack web developer based in Douarnenez, Brittany (France), working as a web developer at Maison Cadiou (klosup.fr) since September 2026. Bernard works with TypeScript, React, Node.js and Rust, and uses AI coding agents daily. ' + [
+    (packActive
+      ? 'Bernard Arroues is a full-stack web developer based in Douarnenez, Brittany (France). Bernard works'
+      : 'Bernard Arroues is a full-stack web developer based in Douarnenez, Brittany (France), working as a web developer at Maison Cadiou (klosup.fr) since September 2026. Bernard works') + ' with TypeScript, React, Node.js and Rust, and uses AI coding agents daily. ' + [
       pack.recrutement ? `Bernard is open to a new role from ${pack.disponibilite.en}.` : '',
       pack.prestations ? 'Bernard takes on freelance work on quote, as well as pro bono projects for non-profits and public-interest initiatives.' : 'Bernard is not available for freelance work at the moment, but takes on pro bono projects for non-profits and public-interest initiatives.',
     ].filter(Boolean).join(' '),

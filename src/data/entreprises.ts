@@ -71,22 +71,6 @@ export const caseStudies: { title: L; context: L; approach: L; result: L; tags: 
     tags: ['Rust', 'Axum', 'Chromium', 'PostgreSQL', 'Redis'],
   },
   {
-    title: { fr: 'Un site e-commerce en production', en: 'A production e-commerce site' },
-    context: {
-      fr: 'Chez Maison Cadiou, faire évoluer klosup.fr, le site e-commerce d’un groupe breton spécialisé dans l’aménagement extérieur.',
-      en: 'At Maison Cadiou, improving klosup.fr, the e-commerce site of a Breton group specialising in outdoor fittings.',
-    },
-    approach: {
-      fr: 'Développement de nouvelles fonctionnalités et amélioration de l’existant, en lien avec les équipes métier, sur un site en activité.',
-      en: 'Building new features and improving existing ones, working with business teams, on a live site.',
-    },
-    result: {
-      fr: 'Une expérience concrète du travail en équipe sur un produit qui vend tous les jours.',
-      en: 'Hands-on experience of teamwork on a product that sells every day.',
-    },
-    tags: ['E-commerce', 'Web'],
-  },
-  {
     title: { fr: 'Ce site, conçu avec un agent de code', en: 'This site, built with a coding agent' },
     context: {
       fr: 'Un site personnel bilingue, rapide et bien référencé, construit à partir de rien.',

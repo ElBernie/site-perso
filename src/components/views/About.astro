@@ -5,12 +5,16 @@ import Contact from '../Contact.astro';
 import PageHead from '../PageHead.astro';
 import { localizedPath, t, type Lang } from '../../i18n/ui';
 import { cv } from '../../data/cv';
-import { pack } from '../../config';
+import { pack, packActive } from '../../config';
 import Icon from '../Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-const data = cv[lang];
+const raw = cv[lang];
+// Pack entreprises actif : on n'affiche pas le nom de l'employeur actuel (version anonyme de src/data/cv.ts).
+const data = packActive
+  ? { ...raw, experience: raw.experience.map((e) => (e.cv ? { ...e, where: e.cv.where ?? e.where, note: e.cv.note ?? e.note, url: undefined } : e)) }
+  : raw;
 ---
 <Base lang={lang} title={t(lang, 'nav.about')} description={t(lang, 'meta.about')} jsonLd={[
   { '@type': 'ProfilePage', url: new URL(Astro.url.pathname, Astro.site).toString(), inLanguage: lang, mainEntity: { '@id': ids(Astro.site).person } },
@@ -32,7 +36,7 @@ const data = cv[lang];
           {data.experience.map((e, i) => (
             <li class:list={[{ current: i === 0 }]}>
               <p class="when">{e.when}</p>
-              <h3>{e.what} <span class="where">· {e.url ? <a href={e.url}>{e.where}</a> : e.where}</span></h3>
+              <h3>{e.what} {e.where && <span class="where">· {e.url ? <a href={e.url}>{e.where}</a> : e.where}</span>}</h3>
               {e.note && <p>{e.note}</p>}
             </li>
           ))}

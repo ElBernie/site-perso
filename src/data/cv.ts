@@ -1,7 +1,11 @@
 import type { Lang } from '../i18n/ui';
 
 // Parcours, formation et compétences : page À propos, page CV et CV PDF.
-export interface Entry { when: string; what: string; where: string; url?: string; note?: string }
+export interface Entry {
+  when: string; what: string; where: string; url?: string; note?: string;
+  /** Version anonyme utilisée sur le CV du pack entreprises (aucun nom d'employeur). */
+  cv?: { where?: string; note?: string };
+}
 
 export const cv: Record<Lang, { experience: Entry[]; education: Entry[]; skills: { group: string; items: string[] }[] }> = {
   fr: {
@@ -9,6 +13,7 @@ export const cv: Record<Lang, { experience: Entry[]; education: Entry[]; skills:
       {
         when: 'Depuis septembre 2026', what: 'Développeur web', where: 'Maison Cadiou', url: 'https://klosup.fr',
         note: 'Développement et évolution du site e-commerce klosup.fr, au sein d’un groupe breton spécialisé dans l’aménagement extérieur.',
+        cv: { where: '', note: 'Développement et évolution d’un site e-commerce en production, en lien avec les équipes métier.' },
       },
       {
         when: '2020 – 2025', what: 'Développeur fullstack', where: 'Freelance',
@@ -35,6 +40,7 @@ export const cv: Record<Lang, { experience: Entry[]; education: Entry[]; skills:
       {
         when: 'Since September 2026', what: 'Web developer', where: 'Maison Cadiou', url: 'https://klosup.fr',
         note: 'Building and improving the klosup.fr e-commerce site for a Breton group specialising in outdoor fittings.',
+        cv: { where: '', note: 'Building and improving a live e-commerce site, working with business teams.' },
       },
       {
         when: '2020 – 2025', what: 'Full-stack developer', where: 'Freelance',

@@ -44,9 +44,9 @@ const links = [...contact, { label: 'Web', href: 'https://bernardarroues.dev', t
             <h2>{t(lang, 'about.experience')}</h2>
             {data.experience.map((e) => (
               <div class="item">
-                <h3>{e.what} · {e.where}</h3>
+                <h3>{e.what}{(e.cv?.where ?? e.where) && <> · {e.cv?.where ?? e.where}</>}</h3>
                 <p class="when">{e.when}</p>
-                {e.note && <p>{e.note}</p>}
+                {(e.cv?.note ?? e.note) && <p>{e.cv?.note ?? e.note}</p>}
               </div>
             ))}
           </section>
