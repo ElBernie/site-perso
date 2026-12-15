@@ -3,7 +3,7 @@ name: Déploiement GitHub Pages
 on:
   push:
     branches: [main]
-  # Sur une PR, on vérifie seulement que le site (et le module Wasm) se construit.
+  # Sur une PR, on vérifie seulement que le site se construit.
   pull_request:
   workflow_dispatch:
 
@@ -21,9 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Rust est préinstallé sur ubuntu-latest : on ajoute la cible WebAssembly
-      # pour le module wasm/, compilé par le script prebuild avant `astro build`.
-      - run: rustup target add wasm32-unknown-unknown
       - uses: withastro/action@v6
 
   deploy:

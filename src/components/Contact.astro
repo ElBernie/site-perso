@@ -1,8 +1,8 @@
 ---
-import { t, type SiteLang } from '../i18n/ui';
+import { t, type Lang } from '../i18n/ui';
 import { contact } from '../data/contact';
 import Icon from './Icon.astro';
-interface Props { lang: SiteLang }
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const icons = { Email: 'mail', LinkedIn: 'linkedin', GitHub: 'github' } as const;
 ---

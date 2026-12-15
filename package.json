@@ -4,10 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "wasm": "node scripts/build-wasm.mjs",
-    "predev": "npm run wasm",
     "dev": "astro dev",
-    "prebuild": "npm run wasm",
     "build": "astro build",
     "preview": "astro preview"
   },

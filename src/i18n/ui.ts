@@ -1,24 +1,6 @@
-/** Langues complètes du site : toutes les pages existent en FR et en EN. */
 export const languages = { fr: 'Français', en: 'English' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'fr';
-
-/** Toutes les langues, breton compris. Le breton ne couvre que l'accueil (/br/). */
-export const siteLanguages = { ...languages, br: 'Brezhoneg' } as const;
-export type SiteLang = keyof typeof siteLanguages;
-
-/** Libellé du sélecteur de langue, écrit dans la langue cible. */
-export const readIn: Record<SiteLang, string> = {
-  fr: 'Lire en français',
-  en: 'Read in English',
-  br: 'Lenn e brezhoneg',
-};
-
-/** Locales Open Graph. */
-export const ogLocale: Record<SiteLang, string> = { fr: 'fr_FR', en: 'en_GB', br: 'br_FR' };
-
-/** Chemins qui existent en breton. */
-export const brPaths = ['/'];
 
 export const ui = {
   fr: {
@@ -38,6 +20,7 @@ export const ui = {
     'nav.ai': 'IA',
     'nav.blog': 'Blog',
     'nav.probono': 'Pro bono',
+    'lang.switch': 'Read in English',
     'a11y.skip': 'Aller au contenu',
     'a11y.nav': 'Navigation principale',
     'a11y.theme': 'Basculer le thème clair / sombre',
@@ -115,6 +98,7 @@ export const ui = {
     'nav.ai': 'AI',
     'nav.blog': 'Blog',
     'nav.probono': 'Pro bono',
+    'lang.switch': 'Lire en français',
     'a11y.skip': 'Skip to content',
     'a11y.nav': 'Main navigation',
     'a11y.theme': 'Toggle light / dark theme',
@@ -179,53 +163,14 @@ export const ui = {
 
 export type UiKey = keyof (typeof ui)['fr'];
 
-/**
- * Breton : seulement l'accueil, la navigation et le pied de page.
- * Les clés absentes retombent sur le français.
- * Texte généré, à faire relire par un brittophone.
- */
-const br: Partial<Record<UiKey | BrKey, string>> = {
-  'site.role': 'Diorroer fullstack',
-  'site.tagline': 'Diorroer fullstack e Douarnenez : portfolio, CV ha blog',
-  'meta.home': 'Bernard Arroues, diorroer fullstack e Douarnenez : arloadoù web gant TypeScript, React, Node.js ha Rust.',
-  'meta.og.alt': 'Bernard Arroues, diorroer fullstack',
-  'nav.home': 'Degemer',
-  'nav.about': 'Hentad',
-  'nav.projects': 'Raktresoù',
-  'nav.ai': 'IA',
-  'nav.blog': 'Blog',
-  'nav.probono': 'Pro bono',
-  'a11y.skip': 'Mont d’an endalc’had',
-  'a11y.nav': 'Merdeiñ pennañ',
-  'a11y.theme': 'Cheñch etre al liv sklaer hag al liv teñval',
-  'a11y.menu': 'Digeriñ al lañser',
-  'home.badge': 'Diorroer web e Maison Cadiou · digor d’ar raktresoù pro bono',
-  'home.eyebrow': 'Diorroer fullstack · Douarnenez',
-  'home.title': 'Sevel a ran arloadoù web, adalek an tresañ betek al lakaat enlinenn.',
-  'home.intro': 'TypeScript ha React evit an etrefas, Node.js ha Rust evit ar servijer, hag ajantoù kod IA bemdez evit mont buanoc’h hep koll war ar c’halite.',
-  'home.cta.contact': 'Skrivit din',
-  'br.notice.title': 'Lec’hienn divyezhek, degemer e brezhoneg',
-  'br.notice.text': 'Ar bajenn-mañ hepken a zo e brezhoneg. Ar peurrest eus al lec’hienn a zo e galleg hag e saozneg : dibabit ar yezh a blij deoc’h.',
-  'br.notice.more': 'Gouzout hiroc’h',
-  'contact.eyebrow': 'Darempred',
-  'contact.title': 'Labourat asambles',
-  'contact.text': 'Evit ul labour, ur raktres pro bono pe evit kaozeal hepken, skrivit din.',
-  'footer.tagline': 'Diorroer fullstack e Douarnenez, e Breizh.',
-};
-type BrKey = 'br.notice.title' | 'br.notice.text' | 'br.notice.more';
-
-export function t(lang: SiteLang, key: UiKey): string {
-  if (lang === 'br') return br[key] ?? ui[defaultLang][key];
+export function t(lang: Lang, key: UiKey): string {
   return ui[lang][key] ?? ui[defaultLang][key];
 }
-
-/** Clés propres à l'accueil breton. */
-export const tBr = (key: BrKey): string => br[key]!;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Construit une URL interne : localizedPath('en', '/blog') -> /en/blog/ */
-export function localizedPath(lang: SiteLang, path = '/'): string {
+export function localizedPath(lang: Lang, path = '/'): string {
   const clean = ('/' + path).replace(/\/+/g, '/').replace(/\/$/, '');
   const prefix = lang === defaultLang ? '' : `/${lang}`;
   return `${base}${prefix}${clean}/`.replace(/\/+/g, '/');
@@ -234,7 +179,7 @@ export function localizedPath(lang: SiteLang, path = '/'): string {
 /** Retire la base et le préfixe de langue d'un chemin courant. */
 export function stripLang(pathname: string): string {
   let p = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
-  for (const l of Object.keys(siteLanguages)) {
+  for (const l of Object.keys(languages)) {
     if (p === `/${l}` || p.startsWith(`/${l}/`)) p = p.slice(l.length + 1);
   }
   return p || '/';

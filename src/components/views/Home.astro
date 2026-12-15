@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PostList from '../PostList.astro';
 import Contact from '../Contact.astro';
-import WasmCard from '../WasmCard.astro';
 import ProjectCard from '../ProjectCard.astro';
 import Icon from '../Icon.astro';
 import { localizedPath, t, type Lang } from '../../i18n/ui';
@@ -61,8 +60,6 @@ const stack = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Rust', 'PostgreSQL'
       </div>
     </div>
   </section>
-
-  <WasmCard lang={lang} />
 
   <section class="section">
     <div class="wrap ai">
