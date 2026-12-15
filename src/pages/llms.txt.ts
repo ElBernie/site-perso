@@ -28,7 +28,7 @@ export async function GET({ site }: { site: URL }) {
     '',
     'Bernard Arroues is a full-stack web developer based in Douarnenez, Brittany (France), working as a web developer at Maison Cadiou (klosup.fr) since September 2026. Bernard works with TypeScript, React, Node.js and Rust, and uses AI coding agents daily. Bernard is not available for freelance work at the moment, but takes on pro bono projects for non-profits and public-interest initiatives.',
     '',
-    `The site is bilingual: French (default) and English (under /en/). The home page also exists in Breton (${new URL(localizedPath('br', '/'), site)}). Contact: ${contact.map((c) => `${c.label} ${c.href.replace('mailto:', '')}`).join(', ')}.`,
+    `The site is bilingual: French (default) and English (under /en/). Contact: ${contact.map((c) => `${c.label} ${c.href.replace('mailto:', '')}`).join(', ')}.`,
     '',
     await section('en', 'English'),
     await section('fr', 'Français'),
