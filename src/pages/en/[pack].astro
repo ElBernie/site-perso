@@ -1,0 +1,6 @@
+---
+import View from '../../components/views/PackPage.astro';
+import { packPages } from '../../config';
+export const getStaticPaths = () => packPages();
+---
+<View lang="en" page={Astro.params.pack!} />

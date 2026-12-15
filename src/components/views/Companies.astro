@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import Icon from '../Icon.astro';
+import { localizedPath, t, type Lang } from '../../i18n/ui';
+import { contact } from '../../data/contact';
+import { pack, packMode, withDate } from '../../config';
+import { caseStudies, lookingFor, offers, offerSteps, strengths } from '../../data/entreprises';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const email = contact.find((c) => c.label === 'Email')!;
+const mailto = (key: 'companies.mail.hire' | 'companies.mail.services') => `${email.href}?subject=${encodeURIComponent(t(lang, key))}`;
+const title = t(lang, packMode === 'services' ? 'companies.title.services' : 'companies.title.hire');
+const primary = pack.recrutement ? 'hire' : 'services';
+---
+<Base lang={lang} title={title} description={t(lang, 'meta.companies')}>
+  <div class="wrap">
+    <PageHead eyebrow={t(lang, 'companies.eyebrow')} title={title} lead={withDate(lang, t(lang, `companies.intro.${packMode}`))}>
+      {pack.recrutement && <p class="badge avail"><span class="dot" aria-hidden="true"></span>{withDate(lang, t(lang, 'companies.available'))}</p>}
+      <div class="buttons head-cta">
+        <a class="button primary" href={mailto(`companies.mail.${primary}`)}>{t(lang, `companies.cta.button.${primary}`)} <span class="arrow" aria-hidden="true">→</span></a>
+        {pack.recrutement && <a class="button" href={`${base}/cv/bernard-arroues-cv-${lang}.pdf`} download><Icon name="download" /> {t(lang, 'about.cv')}</a>}
+        {pack.recrutement && pack.prestations && <a class="button" href={mailto('companies.mail.services')}>{t(lang, 'companies.cta.button.services')}</a>}
+      </div>
+    </PageHead>
+
+    {pack.recrutement && (
+      <>
+        <section class="block">
+          <h2>{t(lang, 'companies.looking')}</h2>
+          <dl class="facts">
+            {lookingFor.map((f) => <div><dt>{f.label[lang]}</dt><dd>{f.value[lang]}</dd></div>)}
+          </dl>
+        </section>
+
+        <section class="block">
+          <h2>{t(lang, 'companies.strengths')}</h2>
+          <div class="grid grid-2">
+            {strengths.map((s) => <article class="card"><h3>{s.title[lang]}</h3><p>{s.text[lang]}</p></article>)}
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>{t(lang, 'companies.cases')}</h2>
+          <div class="cases">
+            {caseStudies.map((c, i) => (
+              <article class="case">
+                <p class="n">{String(i + 1).padStart(2, '0')}</p>
+                <div>
+                  <h3>{c.title[lang]}</h3>
+                  <dl>
+                    <div><dt>{t(lang, 'companies.case.context')}</dt><dd>{c.context[lang]}</dd></div>
+                    <div><dt>{t(lang, 'companies.case.approach')}</dt><dd>{c.approach[lang]}</dd></div>
+                    <div><dt>{t(lang, 'companies.case.result')}</dt><dd>{c.result[lang]}</dd></div>
+                  </dl>
+                  <ul class="tags">{c.tags.map((tag) => <li>{tag}</li>)}</ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="card cv-card">
+            <div>
+              <h2>{t(lang, 'companies.cv.title')}</h2>
+              <p>{t(lang, 'companies.cv.text')}</p>
+            </div>
+            <div class="buttons">
+              <a class="button primary" href={`${base}/cv/bernard-arroues-cv-${lang}.pdf`} download><Icon name="download" /> {t(lang, `companies.cv.${lang}`)}</a>
+              {(['fr', 'en'] as const).filter((l) => l !== lang).map((l) => (
+                <a class="button" href={`${base}/cv/bernard-arroues-cv-${l}.pdf`} download hreflang={l}><Icon name="download" /> {t(lang, `companies.cv.${l}`)}</a>
+              ))}
+              <a class="link-arrow" href={localizedPath(lang, '/cv')}>{t(lang, 'cv.online')} →</a>
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+
+    {pack.prestations && (
+      <>
+        <section class="block" id="prestations">
+          <div class="section-head">
+            <h2>{t(lang, 'companies.offers')}</h2>
+            <p class="muted note">{t(lang, 'companies.offers.note')}</p>
+          </div>
+          <div class="grid grid-2">
+            {offers.map((o) => (
+              <article class="card offer">
+                <h3>{o.title[lang]}</h3>
+                <p>{o.text[lang]}</p>
+                <ul>{o.includes.map((i) => <li><span class="check"><Icon name="check" /></span>{i[lang]}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>{t(lang, 'companies.steps')}</h2>
+          <ol class="steps">
+            {offerSteps.map((s, i) => (
+              <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{s.title[lang]}</h3><p>{s.text[lang]}</p></li>
+            ))}
+          </ol>
+        </section>
+      </>
+    )}
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta cta-block">
+        <div>
+          <h2>{t(lang, `companies.cta.title.${primary}`)}</h2>
+          <p>{t(lang, `companies.cta.text.${primary}`)}</p>
+        </div>
+        <div class="buttons">
+          <a class="button invert" href={mailto(`companies.mail.${primary}`)}><Icon name="mail" /> {t(lang, `companies.cta.button.${primary}`)}</a>
+          {pack.recrutement && pack.prestations && <a class="button invert ghost" href={mailto('companies.mail.services')}>{t(lang, 'companies.cta.button.services')}</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .avail { margin: 1.5rem 0 0; }
+  .head-cta { margin-top: 1.5rem; }
+  .block { padding: 2.25rem 0; }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem 1.5rem; }
+  .facts div { border-top: 2px solid var(--fg); padding-top: 0.8rem; }
+  .facts dt { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.35rem; }
+  .facts dd { margin: 0; font-weight: 500; }
+  .card h3 { margin-bottom: 0.5rem; }
+  .card p { color: var(--fg-soft); font-size: 0.98rem; margin: 0; }
+  .cases { display: grid; gap: 0; border-top: 1px solid var(--border); }
+  .case { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
+  .case .n { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin: 0.25rem 0 0; }
+  .case h3 { font-size: 1.25rem; margin-bottom: 0.9rem; }
+  .case dl { margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.5rem; }
+  .case dt { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .case dd { margin: 0; color: var(--fg-soft); font-size: 0.95rem; }
+  .cv-card { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .cv-card h2 { margin-bottom: 0.35rem; }
+  .cv-card .buttons { align-items: center; }
+  .note { margin: 0; }
+  .offer { display: flex; flex-direction: column; }
+  .offer ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.5rem; font-size: 0.92rem; color: var(--fg-soft); }
+  .offer li { display: flex; gap: 0.6rem; align-items: center; }
+  .check { flex-shrink: 0; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+  .check :global(svg) { width: 0.85rem; height: 0.85rem; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; }
+  .steps li { border-top: 2px solid var(--fg); padding-top: 1rem; }
+  .steps .n { display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 0.6rem; }
+  .steps p { color: var(--fg-soft); font-size: 0.95rem; margin: 0; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .cta h2 { margin-bottom: 0.5rem; }
+  .cta p { margin: 0; max-width: 34rem; }
+  .ghost { background: transparent !important; color: var(--cta-fg) !important; border-color: var(--cta-line) !important; }
+  @media (max-width: 40rem) { .case { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>
