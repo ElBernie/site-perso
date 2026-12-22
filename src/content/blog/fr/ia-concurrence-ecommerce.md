@@ -1,16 +1,16 @@
 ---
 title: 'E-commerce : l’IA rebat les cartes de la concurrence'
-description: "Assistants d'achat, agents, paiement délégué : comment l'IA déplace la concurrence entre petits marchands, grandes enseignes et marketplaces, chiffres de fin 2026 à l'appui, et ce qu'un e-commerçant peut faire dès maintenant."
+description: "Assistants d'achat qui choisissent à la place du client, développement sur mesure devenu abordable : comment l'IA déplace la concurrence entre petits marchands et grandes enseignes, et ce qu'un e-commerçant peut faire dès maintenant."
 date: 2026-12-22
 ---
 
-Pendant vingt ans, la concurrence dans l'e-commerce s'est jouée à peu près aux mêmes endroits : la première page de Google, les enchères publicitaires, les marketplaces. Les règles étaient dures pour les petits acteurs, mais connues.
+Pendant vingt ans, la concurrence dans l'e-commerce a reposé sur deux avantages difficiles à rattraper : **être vu**, sur Google, dans la publicité et sur les marketplaces, et **pouvoir construire**, c'est-à-dire payer une équipe technique pour développer ce que les autres n'ont pas. Sur ces deux terrains, les grands partaient devant.
 
-Les assistants IA en ajoutent un nouveau. Une personne décrit son besoin en une phrase, l'assistant compare et ne retient que quelques produits. Être « en deuxième page » n'existe plus : on figure dans la réponse, ou on n'y figure pas.
+L'IA bouscule les deux à la fois. Côté visibilité, un assistant compare à la place du client et ne retient que quelques produits. Côté construction, développer un site ou une fonctionnalité sur mesure demande beaucoup moins de temps qu'avant.
 
-On lit souvent que cette bascule va remettre les petits et les grands à égalité. Les données disponibles fin 2026 racontent une histoire plus nuancée : **l'IA redistribue bien les cartes, mais pas d'elle-même en faveur des petits**.
+Les petits et les grands se retrouvent-ils pour autant à égalité ? La réponse diffère selon le terrain : **pour être recommandé, les grandes marques gardent l'avantage ; pour construire, l'écart se réduit vraiment**.
 
-## Où en est-on vraiment ?
+## Les assistants d'achat : où en est-on ?
 
 En France, **31 % des acheteurs en ligne** utilisent déjà l'IA générative pour leurs achats, selon une enquête Fevad/Odoxa publiée en septembre 2026. Ils s'en servent surtout avant l'achat, pour s'informer et comparer. L'arrivée des Aperçus IA et du Mode IA dans la recherche Google en France, en juillet 2026, installe ces réponses dans un outil que tout le monde utilise déjà.
 
@@ -70,11 +70,34 @@ L'année 2026 a montré que rien n'était joué :
 
 Pour un marchand français, cela laisse un peu de temps. La découverte des produits passe déjà par l'IA, mais le paiement se fait encore, pour l'essentiel, sur votre site.
 
-## Ce que l'IA égalise vraiment
+## Développer coûte moins cher, et cela change la donne
 
-Il y a un domaine où l'écart se réduit franchement : la capacité à produire. Traduire un catalogue, enrichir des fiches, traiter les questions courantes du service client, développer un outil interne : ces travaux demandaient une équipe ou un budget d'agence. Une petite structure peut désormais s'y attaquer.
+Un configurateur de produit, un simulateur de devis, un espace pour les clients professionnels : il y a peu, ce type de fonctionnalité demandait des semaines de développement. Une grande enseigne l'inscrivait à sa feuille de route. Un petit marchand y renonçait, ou se contentait du module standard que tous ses concurrents utilisaient aussi.
 
-Mais cet avantage est offert à tout le monde en même temps, concurrents compris. **Quand chacun peut générer des fiches correctes, une fiche correcte ne distingue plus personne.** La valeur se reporte sur ce que l'IA ne peut pas inventer : un produit original, une expertise réelle, des photos et des mesures faites soi-même, des avis authentiques, un service après-vente qui répond.
+Avec un agent de code, une première version qui fonctionne peut s'obtenir en quelques jours, parfois en quelques heures. Le mouvement est déjà visible : au deuxième trimestre 2026, les marchands de Shopify ont créé **36 000 applications sur mesure** avec son assistant Sidekick, trois fois plus qu'au trimestre précédent. Ce chiffre porte sur des marchands de toutes tailles, et il ne dit pas combien de ces applications servent vraiment. Mais il montre que l'envie de construire existait, et que le coût la freinait.
+
+Les petits ont même un atout. Ils connaissent leurs clients de près et décident vite. Là où une grande organisation doit arbitrer entre des dizaines de projets, un indépendant peut repérer un besoin le lundi et tester une réponse la même semaine. Un vendeur de tissus peut proposer un calculateur de métrage adapté à ses patrons, un caviste un accord mets et vins fondé sur sa propre cave. **Une fonctionnalité trop étroite pour intéresser un géant peut suffire à faire la différence dans une niche.**
+
+## La mise en production, l'obstacle qui reste
+
+Obtenir une démonstration convaincante est devenu facile. Faire tourner la même chose tous les jours, avec de vrais clients et de vrais paiements, l'est beaucoup moins. Il faut un hébergement, des sauvegardes, une surveillance, des mises à jour, une gestion correcte des données personnelles, et quelqu'un qui sait quoi faire quand la commande ne passe plus un samedi soir.
+
+Deux constats invitent à la prudence :
+
+- **La sécurité ne vient pas toute seule.** Dans les tests de Veracode, un éditeur spécialisé, le code généré par IA ne passait les contrôles de sécurité que dans 62 % des cas à l'automne 2026, quand aucune consigne de sécurité n'était donnée.
+- **Livrer plus vite n'est pas livrer mieux.** Les travaux de DORA, l'équipe de recherche de Google sur la livraison logicielle, associent l'adoption de l'IA à un débit plus élevé, mais aussi à davantage d'instabilité.
+
+Cet obstacle s'abaisse pourtant peu à peu. Le taux mesuré par Veracode vient de progresser nettement pour la première fois, après avoir stagné autour de 55 %. Les plateformes d'hébergement prennent en charge une part croissante du travail : certificats, déploiement, retour à la version précédente. Les agents savent écrire des tests, lire des journaux d'erreurs et proposer un correctif.
+
+Je m'attends donc à ce que **la difficulté technique continue de reculer, sans que la responsabilité disparaisse**. Un agent peut corriger une panne ; il ne répond pas d'une fuite de données devant vos clients. Le rôle du développeur se déplace dans le même sens : moins écrire chaque ligne, davantage choisir ce qui mérite d'être construit, vérifier et garantir que cela tient.
+
+## Ce que le code ne rattrape pas
+
+La baisse des coûts profite à tout le monde en même temps, grandes enseignes comprises. Elles aussi développent plus vite, avec des équipes pour encadrer le résultat. Et une partie de leur avance n'a jamais été logicielle : les volumes d'achat, la logistique, les données de millions de commandes, la notoriété. Aucun agent de code ne livre un colis le lendemain.
+
+De même, **quand chacun peut générer une fiche correcte ou un joli site, cela ne distingue plus personne**. La valeur se reporte sur ce que l'IA ne peut pas inventer : un produit original, une expertise réelle, des photos et des mesures faites soi-même, des avis authentiques, un service après-vente qui répond.
+
+L'IA ne supprime donc pas l'avantage des grands. Elle retire une excuse aux petits, et leur rend un terrain où ils peuvent jouer : la précision.
 
 ## Par où commencer
 
@@ -116,13 +139,17 @@ Une protection anti-robots mal réglée peut vous rendre invisible sans que pers
 
 Si vous êtes indépendant, spécialisé ou fabricant, écrivez-le noir sur blanc, avec des faits vérifiables. Un assistant ne peut pas deviner ce que votre site laisse entendre.
 
-### 5. Mesurer, puis cultiver le lien direct
+### 5. Construire une seule fonctionnalité utile
+
+Partez d'une question que vos clients posent sans cesse, et cherchez l'outil qui y répondrait. Commencez loin du paiement et des données personnelles : un calculateur ou un guide de choix présente peu de risques. Gardez une plateforme éprouvée pour la commande et l'encaissement, et faites relire par un professionnel tout ce qui touche aux comptes clients.
+
+### 6. Mesurer, puis cultiver le lien direct
 
 Posez régulièrement aux principaux assistants les questions de vos clients, et notez qui est cité. Suivez les visites qui en proviennent. En parallèle, soignez ce qui ne dépend d'aucun intermédiaire : la liste d'e-mails, la fidélité, le bouche-à-oreille. Un client qui vous demande par votre nom échappe à l'arbitrage de l'assistant.
 
 ## En résumé
 
-L'IA rebat les cartes, mais elle ne distribue pas les mêmes à tous. Les grandes marques partent avec leur notoriété, les plateformes se disputent la place d'intermédiaire, et les petits marchands disposent d'une ouverture réelle à condition d'être **lisibles, précis et singuliers**.
+L'IA rebat les cartes sur deux terrains. Dans les réponses des assistants, les grandes marques partent avec leur notoriété, et les petits marchands doivent être **lisibles, précis et singuliers** pour exister. Dans le développement, la barrière du coût s'abaisse : ce qui était réservé aux grands budgets devient accessible, à condition de soigner la mise en production.
 
 La bonne nouvelle est que ce travail ne sera pas perdu si les prévisions se trompent. Des données exactes, un site rapide et une identité claire servent aussi les moteurs de recherche classiques et, surtout, les clients.
 
@@ -137,3 +164,6 @@ La bonne nouvelle est que ce travail ne sera pas perdu si les prévisions se tro
 - [La découverte de produits dans ChatGPT](https://openai.com/index/powering-product-discovery-in-chatgpt/) (OpenAI, mars 2026, en anglais) et [l'analyse de CMSWire](https://www.cmswire.com/digital-marketing/after-openais-instant-checkout-demise-where-do-chatgpt-shoppers-actually-finish-buying/), qui rapporte le chiffre de Walmart
 - [Pays couverts par le paiement UCP](https://support.google.com/merchants/answer/16837055) (Google Merchant Center)
 - [Amazon contre Perplexity : la décision d'appel](https://thenextweb.com/news/amazon-loses-perplexity-comet-ai-shopping-ruling) (The Next Web, août 2026, en anglais)
+- [Résultats de Shopify au deuxième trimestre 2026](https://ca.investing.com/news/company-news/shopify-q2-2026-slides-ai-commerce-drives-3x-traffic-surge-93CH-4777963) (Investing.com, en anglais)
+- [Sécurité du code généré par IA, automne 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/) (Veracode, en anglais)
+- [L'IA entre débit et instabilité](https://dora.dev/insights/balancing-ai-tensions/) (DORA, mars 2026, en anglais)

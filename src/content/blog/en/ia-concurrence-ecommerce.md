@@ -1,16 +1,16 @@
 ---
 title: 'E-commerce: AI is reshuffling the competition'
-description: 'Shopping assistants, agents, delegated payment: how AI is shifting competition between small merchants, big retailers and marketplaces, with late 2026 figures, and what an online merchant can do right now.'
+description: 'Shopping assistants that choose on the customer’s behalf, custom development that has become affordable: how AI is shifting competition between small merchants and big retailers, and what an online merchant can do right now.'
 date: 2026-12-22
 ---
 
-For twenty years, competition in e-commerce played out in roughly the same places: the first page of Google, ad auctions, marketplaces. The rules were hard on smaller players, but they were known.
+For twenty years, competition in e-commerce rested on two advantages that were hard to catch up with: **being seen**, on Google, in advertising and on marketplaces, and **being able to build**, meaning paying a technical team to develop what others did not have. On both fronts, the big players started ahead.
 
-AI assistants add a new one. Someone describes what they need in a sentence, and the assistant compares and keeps only a few products. There is no "second page" any more: you are in the answer, or you are not.
+AI is shaking up both at once. On visibility, an assistant compares on the customer's behalf and keeps only a few products. On building, developing a site or a custom feature takes far less time than it used to.
 
-It is often said that this shift will put small and large players on an equal footing. The data available in late 2026 tells a more nuanced story: **AI is reshuffling the cards, but it does not favour small merchants on its own**.
+Does that put small and large players on an equal footing? The answer depends on the front: **to be recommended, big brands keep the advantage; to build, the gap is really narrowing**.
 
-## Where do things really stand?
+## Shopping assistants: where do things stand?
 
 In France, **31% of online shoppers** already use generative AI for their purchases, according to a Fevad/Odoxa survey published in September 2026. They mostly use it before buying, to gather information and compare. With AI Overviews and AI Mode arriving in Google Search in France in July 2026, these answers now sit inside a tool everyone already uses.
 
@@ -70,11 +70,34 @@ This is the most strategic part. If the purchase is completed inside the assista
 
 For a merchant in France, this leaves a little time. Product discovery already goes through AI, but payment still happens, for the most part, on your own site.
 
-## What AI really levels
+## Building costs less, and that changes things
 
-There is one area where the gap is clearly narrowing: the ability to produce. Translating a catalogue, enriching product pages, handling routine customer service questions, building an internal tool: this work used to take a team or an agency budget. A small business can now take it on.
+A product configurator, a quote simulator, an area for trade customers: not long ago, this kind of feature took weeks of development. A large retailer put it on its roadmap. A small merchant gave up on it, or settled for the standard module all its competitors were using too.
 
-But that advantage is handed to everyone at the same time, competitors included. **When anyone can generate decent product pages, a decent product page no longer sets anyone apart.** Value moves to what AI cannot make up: an original product, real expertise, photos and measurements you took yourself, genuine reviews, after-sales support that answers.
+With a coding agent, a first working version can take a few days, sometimes a few hours. The shift is already visible: in the second quarter of 2026, Shopify merchants created **36,000 custom apps** with its Sidekick assistant, three times as many as in the previous quarter. That figure covers merchants of all sizes, and does not say how many of those apps are really used. But it shows that the desire to build was there, and that cost was holding it back.
+
+Small players even have an edge. They know their customers closely and decide quickly. Where a large organisation has to arbitrate between dozens of projects, an independent can spot a need on Monday and test an answer the same week. A fabric seller can offer a yardage calculator suited to its own patterns, a wine merchant a food pairing tool based on its own cellar. **A feature too narrow to interest a giant can be enough to make the difference in a niche.**
+
+## Going to production, the obstacle that remains
+
+Getting a convincing demo has become easy. Running the same thing every day, with real customers and real payments, is much less so. It takes hosting, backups, monitoring, updates, proper handling of personal data, and someone who knows what to do when checkout breaks on a Saturday night.
+
+Two findings call for caution:
+
+- **Security does not come by itself.** In tests by Veracode, a specialist vendor, AI-generated code passed security checks only 62% of the time in autumn 2026, when no security instructions were given.
+- **Shipping faster is not shipping better.** Work by DORA, Google's research team on software delivery, associates AI adoption with higher throughput, but also with more instability.
+
+That obstacle is nonetheless shrinking little by little. The rate measured by Veracode has just improved clearly for the first time, after stalling at around 55%. Hosting platforms take on a growing share of the work: certificates, deployment, rolling back to the previous version. Agents can write tests, read error logs and suggest a fix.
+
+So I expect **the technical difficulty to keep receding, without the responsibility disappearing**. An agent can fix an outage; it does not answer to your customers for a data leak. The developer's role is moving the same way: less writing every line, more choosing what deserves to be built, checking it, and making sure it holds.
+
+## What code cannot catch up on
+
+Falling costs benefit everyone at the same time, large retailers included. They build faster too, with teams to supervise the result. And part of their lead was never about software: purchasing volumes, logistics, data from millions of orders, brand awareness. No coding agent delivers a parcel the next day.
+
+Likewise, **when anyone can generate a decent product page or a good-looking site, neither sets anyone apart**. Value moves to what AI cannot make up: an original product, real expertise, photos and measurements you took yourself, genuine reviews, after-sales support that answers.
+
+AI does not remove the big players' advantage, then. It takes an excuse away from the small ones, and gives them back a field they can play on: precision.
 
 ## Where to start
 
@@ -116,13 +139,17 @@ Badly tuned bot protection can make you invisible without anyone noticing. Revie
 
 If you are independent, specialised or a manufacturer, say so in black and white, with verifiable facts. An assistant cannot guess what your site merely implies.
 
-### 5. Measure, then nurture the direct link
+### 5. Build one useful feature
+
+Start from a question your customers keep asking, and look for the tool that would answer it. Begin far from payment and personal data: a calculator or a buying guide carries little risk. Keep a proven platform for ordering and payment, and have a professional review anything that touches customer accounts.
+
+### 6. Measure, then nurture the direct link
 
 Regularly ask the main assistants the questions your customers ask, and note who gets cited. Track the visits they send. In parallel, look after what depends on no intermediary: the email list, loyalty, word of mouth. A customer who asks for you by name bypasses the assistant's judgement.
 
 ## In short
 
-AI is reshuffling the cards, but it does not deal everyone the same hand. Big brands start with their reputation, platforms are fighting over the role of intermediary, and small merchants have a real opening, provided they are **readable, precise and distinctive**.
+AI is reshuffling the cards on two fronts. In assistants' answers, big brands start with their reputation, and small merchants must be **readable, precise and distinctive** to exist at all. In development, the cost barrier is coming down: what used to be reserved for big budgets is becoming accessible, provided the move to production is handled with care.
 
 The good news is that this work will not be wasted if the forecasts turn out to be wrong. Accurate data, a fast site and a clear identity also serve traditional search engines and, above all, customers.
 
@@ -137,3 +164,6 @@ The good news is that this work will not be wasted if the forecasts turn out to 
 - [Powering product discovery in ChatGPT](https://openai.com/index/powering-product-discovery-in-chatgpt/) (OpenAI, March 2026) and [CMSWire's analysis](https://www.cmswire.com/digital-marketing/after-openais-instant-checkout-demise-where-do-chatgpt-shoppers-actually-finish-buying/), which reports the Walmart figure
 - [Countries covered by UCP checkout](https://support.google.com/merchants/answer/16837055) (Google Merchant Center)
 - [Amazon v. Perplexity: the appeal ruling](https://thenextweb.com/news/amazon-loses-perplexity-comet-ai-shopping-ruling) (The Next Web, August 2026)
+- [Shopify's second quarter 2026 results](https://ca.investing.com/news/company-news/shopify-q2-2026-slides-ai-commerce-drives-3x-traffic-surge-93CH-4777963) (Investing.com)
+- [Security of AI-generated code, autumn 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/) (Veracode)
+- [Balancing AI tensions](https://dora.dev/insights/balancing-ai-tensions/) (DORA, March 2026)
